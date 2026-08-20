@@ -1,3 +1,4 @@
+- Prefers vendor-neutral naming for project instruction files — uses `AGENTS.md` instead of tool-specific names like `CLAUDE.md` to avoid vendor lock-in. Confidence: 0.9
 - When conducting research, stores findings in `docs/research/`. Confidence: 0.95
 - Wants end-to-end worked scenarios that trace through the entire skill pipeline (all skills in sequence) rather than isolated per-skill descriptions, to verify the complete chain is exercised. Confidence: 0.9
 - Uses concrete domain examples (e.g., a Pokemon app) as vehicles to verify pipeline completeness and end-to-end coverage. Confidence: 0.85
@@ -39,3 +40,4 @@
 - Wants to build their own version of a "wayfinder"-style skill within the agent pipeline, extending existing skill patterns rather than starting from scratch. Confidence: 0.95
 - Prefers concise, methodology-aligned names for agent skills that are self-explanatory and describe the action, not just the outcome — objected to `verify` as vague ("verify what?") and stated commands should "make sense" and "describe what they do." Examples: `bdd`, `to-spec`, `wayfinder`. Confidence: 0.85
 - Wants security integrated throughout the development pipeline (shift-left) — threat modeling at design/spec phase, security Gherkin scenarios alongside functional ones, and TDD on security properties — rather than treated as a post-hoc checklist applied only at code review. Explicitly affirmed as "something important, that good engineers would employ." Confidence: 0.9
+- Requires empirical validation before feeling confident a pipeline/system works — wants to run a real, concrete project end-to-end through the full skill chain as a confidence prerequisite, rather than relying on documentation or descriptions alone. Confidence: 0.75
