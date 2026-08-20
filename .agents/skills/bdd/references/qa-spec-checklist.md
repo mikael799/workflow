@@ -21,5 +21,9 @@ Use this to verify the QA spec + Gherkin are complete before handing to downstre
 - [ ] Verification hooks: how pass/fail is determined.
 - [ ] Links to `.feature` file(s).
 
+## Testing approach
+- [ ] SUT type identified (library, HTTP API, web app, CLI).
+- [ ] Each Gherkin scenario mapped to the appropriate test layer (unit / integration / e2e) — see `references/test-pyramid.md` in the tdd skill.
+
 ## Questions block
 - [ ] No unresolved red (question) cards carried into Gherkin. Flag and stop if any.

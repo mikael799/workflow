@@ -19,7 +19,7 @@ Translation → Execution → Assertion. Your job is to turn Gherkin scenarios i
 - Read `docs/gherkin/<feature>.feature` — all scenarios to cover.
 - Read `docs/qa/<feature>.md` for acceptance criteria, edge cases, and the documented **observable outputs** (what `Then` steps can assert on).
 - Read `CONTEXT.md` (if present) for ubiquitous language.
-- Inspect the SUT boundary: how does an external caller interact with it? (CLI entry point, HTTP endpoint, public library API.)
+- Inspect the SUT boundary and type (library, HTTP API, web app, CLI). See `.agents/skills/tdd/references/test-pyramid.md` for how the SUT type selects the test layer.
 
 ### 2. Map scenarios to cases
 
