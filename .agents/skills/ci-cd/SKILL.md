@@ -11,7 +11,7 @@ Set up the GitHub Actions plumbing so the pipeline runs automatically: tests on 
 
 - New project with no CI/CD configured.
 - User says "set up CI" or "create GitHub Actions workflows."
-- Adding automated PR review to an existing workflow.
+- Adding PR review to an existing workflow.
 
 ## Process
 
