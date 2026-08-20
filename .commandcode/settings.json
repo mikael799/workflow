@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(mkdir:*)",
+      "Shell(cp:*)",
+      "Shell(cmd:*)",
+      "Shell(git remote -v 2>/dev/null; echo \"---\"; ls .scratch/ 2>/dev/null || echo \"no .scratch dir\"; echo \"---\"; ls CLAUDE.md AGENTS.md 2>/dev/null || echo \"no CLAUDE.md/AGENTS.md\")",
+      "Shell(git status 2>&1; echo \"===\"; ls -la .git 2>&1; echo \"===\"; ls -la; echo \"===\"; ls -la .github/ 2>&1)",
+      "Shell(git diff 2>&1 | head -200)",
+      "Shell(git log --oneline -10 2>&1)",
+      "Shell(git checkout -b 2>&1)",
+      "Shell(git checkout 2>&1)",
+      "Shell(git add -A 2>&1)",
+      "Shell(git commit -m 2>&1)",
+      "Shell(git push 2>&1)",
+      "Shell(git push -u origin HEAD 2>&1)",
+      "Shell(git rev-parse --abbrev-ref HEAD 2>&1)",
+      "Shell(gh issue list 2>&1)",
+      "Shell(gh issue view 2>&1)",
+      "Shell(gh issue create 2>&1)",
+      "Shell(gh pr create 2>&1)",
+      "Shell(gh pr view 2>&1)",
+      "Shell(gh pr checkout 2>&1)",
+      "Shell(gh pr diff 2>&1)",
+      "Shell(gh api 2>&1)",
+      "Shell(node -e JSON.parse(require('fs').readFileSync('.commandcode/settings.json','utf8')); console.log('JSON valid'))",
+      "Shell(mv:*)",
+      "Shell(git log --oneline -5 2>&1; echo \"===\"; ls -la)",
+      "Shell(echo \"=== Skills ===\" && for d in .agents/skills/*/; do echo \"$(basename $d)\"; done && echo \"=== File count ===\" && find .agents docs .github -type f | wc -l && echo \"=== Pipeline ===\" && echo \"to-spec → domain-modeling → bdd → implement → code-review → verify\")",
+      "Shell(echo \"=== All skills ===\" && for d in .agents/skills/*/; do name=$(basename $d); echo \" $name\"; done && echo \"=== All files ===\" && find .agents docs .github AGENTS.md -type f | sort && echo \"=== to-spec grilling ref ===\" && grep -n 'grilling\\|research' .agents/skills/to-spec/SKILL.md)",
+      "Shell(gh:*)",
+      "Shell(git:*)"
+    ],
+    "deny": [],
+    "defaultMode": "auto-accept"
+  }
+}
