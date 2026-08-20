@@ -1,0 +1,7 @@
+# Quality
+- Wants design proposals / suggestions grounded in primary sources rather than invented or unverified standards/acronyms (treats non-standard terms skeptically and expects canonical references where they exist). Confidence: 0.85
+- Expects created files to be read back and verified for quality before work is declared complete, rather than treating a write call as the final step. Confidence: 0.82
+- Checklists structurally separate finding categories from review-behavior directives: items like "Every line" (scan thoroughly; flag incomprehensible hunks) and "Context" (read whole file/system; watch compounding complexity) are review *approach* guidance, not finding categories — move them to a brief "Review approach" section instead of listing them alongside Design, Tests, Naming, etc. Confidence: 0.75
+- Expects CRAP index (Change Risk Anti-Patterns) analysis as part of the code cleanup/review step: the "cleaner" agent should run CRAP alongside code review to catch complexity and coverage anti-patterns before hardening. Confidence: 0.65
+- Validates JSON syntax of config files before committing changes (e.g., `node -e "JSON.parse(...)"`). Confidence: 0.85
+- Requires empirical validation before feeling confident a pipeline/system works — wants to run a real, concrete project end-to-end through the full skill chain as a confidence prerequisite, rather than relying on documentation or descriptions alone. Confidence: 0.75

@@ -1,0 +1,10 @@
+# Structure
+- Prefers vendor-neutral naming for project instruction files — uses `AGENTS.md` instead of tool-specific names like `CLAUDE.md` to avoid vendor lock-in. Confidence: 0.90
+- When conducting research, stores findings in `docs/research/`. Confidence: 0.95
+- Organizes agent-skill reference data (smell baselines, checklists, and other referential material) into a `references/` subdirectory next to the skill file rather than inlining it in SKILL.md, keeping skill files as short high-level orchestration guides that point to reference assets instead of embedding them. Confidence: 0.75
+- Prefers GitHub-native terminology over Google terminology in all documentation and code review language: use "PR" (pull request) instead of "CL" (changelist), and avoid Google-specific terms of art. Confidence: 0.95
+- Local agent skills are organized at `.agents/skills/<name>/SKILL.md` — each skill uses YAML frontmatter with `name`, `description`, and `when_to_use` keys (the `when_to_use` field provides trigger phrases for auto-invocation matching — identified in their research as a Command Code extension that appends to the model-facing catalog). Supplementary material lives in a `references/` subdirectory alongside the manifest. Confidence: 0.90
+- Treats `CONTEXT.md` as the canonical artifact for the project's ubiquitous language / domain vocabulary; expects skills to read it so Gherkin examples and specs use the project's actual vocabulary rather than ad-hoc terms. Confidence: 0.85
+- `.commandcode/` is the project's configuration directory — `.commandcode/settings.json` holds project settings and `.commandcode/taste/` stores learned preferences. Confidence: 0.85
+- `.commandcode/settings.json` permissions should use glob patterns (`Shell(<command>:*)`) rather than specific one-off command strings — config should declare broad permission patterns, not accumulate session-specific inspection/cleanup commands. Confidence: 0.90
+- Wants to build their own version of a "wayfinder"-style skill within the agent pipeline, extending existing skill patterns rather than starting from scratch. Confidence: 0.95
