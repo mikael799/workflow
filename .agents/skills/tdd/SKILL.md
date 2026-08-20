@@ -22,6 +22,8 @@ Read `docs/gherkin/<feature>.*.feature`. For each scenario, identify:
 - **When:** the action that triggers behavior
 - **Then:** the expected outcome (the assertion)
 
+Read `.agents/skills/tdd/references/test-pyramid.md` to confirm which test layer (unit, integration, E2E) matches the SUT type.
+
 ### 2. Confirm seams
 
 A **seam** is the public interface at which you observe behavior without reaching inside. Before writing any test, identify and confirm the seams with the user. Tests live at seams, never against internals.
