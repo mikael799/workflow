@@ -1,0 +1,45 @@
+# Workflow Skills
+
+A set of lean, agent-orchestrated skills for BDD discovery, DDD domain modeling, and code review, integrated with GitHub for issue/PR workflow.
+
+## Pipeline
+
+```
+/to-spec → /domain-modeling → /bdd → /implement → /code-review → /verify
+```
+
+- **to-spec** — chart a discovery map from loose requirements into `ready-for-agent` specs
+- **domain-modeling** — build/update `CONTEXT.md` glossary and ADRs; challenge fuzzy terms
+- **bdd** — author Gherkin feature files and QA specs from ready-for-agent specs
+- **implement** — turn specs into code, open a PR
+- **code-review** — review PR diffs against project standards and acceptance criteria
+- **verify** — deterministic validation via system-manipulating scripts
+
+## Layout
+
+```
+.agents/skills/<name>/SKILL.md    — each skill (frontmatter: name, description, when_to_use)
+.agents/skills/<name>/references/ — reference/checklist materials
+docs/research/                    — research findings (Claim/Source format)
+docs/specs/                       — ready-for-agent specs + discovery maps
+docs/gherkin/                     — feature files
+docs/qa/                          — QA spec documents
+docs/adr/                         — Architecture Decision Records
+CONTEXT.md                        — ubiquitous language glossary
+```
+
+## Conventions
+
+- Skills stay lean (under 500 lines); use `references/` for detail
+- Standards use `## When to activate`, `## Process`, `## Worked example`, `## Examples`
+- Read `CONTEXT.md` for ubiquitous language before writing specs or Gherkin
+- Research findings go in `docs/research/` with Claim/Source format
+- ADRs created only when: hard to reverse, surprising without context, real trade-off
+
+## GitHub workflow
+
+- Planning tickets → GitHub Issues (discovery map + child tickets)
+- Implementation → branch + PR with `fixes #NNN` (auto-closes issue on merge)
+- Keep PRs small and focused (single concern)
+- Review feedback → iterative agent/human co-authoring on the PR
+- See `.github/` for templates and workflows
