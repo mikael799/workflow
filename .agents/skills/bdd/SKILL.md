@@ -1,19 +1,18 @@
 ---
 name: bdd
-description: Creates QA specification documents and Gherkin feature files from HITL decisions or requirements, producing acceptance criteria, edge cases, and traceability as the single source of truth for downstream feature-breakdown, ticket (GitHub Issues) breakdown, TDD, code-review, mutation-testing, and deterministic-verification agents. Use when the user wants QA docs, Gherkin specs, acceptance criteria authored, or decisions captured as automation artifacts.
-when_to_use: Write QA specs, author Gherkin feature files, capture acceptance criteria, run Example Mapping discovery, create BDD specs from requirements or HITL decisions
+description: Creates QA specification documents and Gherkin feature files from HITL decisions or requirements, producing acceptance criteria, edge cases, and traceability as the single source of truth for downstream agents.
+when_to_use: Create BDD specs from requirements, author Gherkin, capture acceptance criteria
 ---
 
-## Job
-Produce two artifacts that downstream agents consume as the single source of truth:
+## What this produces
+Two artifacts that downstream agents consume as the single source of truth:
 
 1. **QA spec** — Markdown at `docs/qa/<feature>.md`. Captures discovery (Example Mapping: rules/examples/questions), edge cases, acceptance criteria, scope, traceability, and verification hooks.
 2. **Gherkin** — `.feature` files at `docs/gherkin/`. Executable specs for TDD and verification agents.
 
 ## When to activate
 - User wants QA documentation or Gherkin feature files written.
-- HITL decisions need to be captured as artifacts for downstream agents.
-- Requirements need acceptance criteria before TDD/ticket breakdown.
+- Requirements need acceptance criteria before TDD or ticket breakdown.
 
 ## Process
 
@@ -22,7 +21,7 @@ Produce two artifacts that downstream agents consume as the single source of tru
 - If a `ready-for-agent` spec exists in `docs/specs/`, read it for acceptance criteria.
 - Read `CONTEXT.md` (if present) for the project's ubiquitous language and domain terms.
 - Identify the SUT boundary: what the feature reads/writes/observes.
-- If input is missing or ambiguous, ask the human — do not guess discovery.
+- Ask the human for missing or ambiguous input rather than guessing.
 
 ### 2. Discovery (Example Mapping)
 - **Rules** (blue): acceptance criteria / constraints.

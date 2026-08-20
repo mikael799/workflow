@@ -1,7 +1,7 @@
 ---
 name: verify
-description: Translate Gherkin scenarios into deterministic verification scripts that manipulate the system under test (SUT) and produce hard pass/fail per scenario. Use after implementation to validate acceptance criteria, or called by /implement in its verification step.
-when_to_use: Verify implementation against Gherkin, run deterministic test scripts, validate SUT behavior, confirm acceptance criteria, translate Gherkin to executable tests, deterministic verification
+description: Translate Gherkin scenarios into deterministic verification scripts that manipulate the SUT and produce hard pass/fail per scenario. Called by /implement in its verification step.
+when_to_use: Verify implementation against Gherkin, run deterministic test scripts
 ---
 
 Translation → Execution → Assertion. Your job is to turn Gherkin scenarios into scripts that **touch the real system** and produce hard pass/fail — not confidence scores, not prose summaries.
@@ -32,11 +32,11 @@ Follow the protocol in `.agents/skills/bdd/references/verification-protocol.md`:
 
 ### 3. Write step definitions
 
-Step definitions **manipulate the SUT** — they don't mock internals. Each function:
+Step definitions **call the SUT's public interface** — never reach into internals. Each function:
 
 - **`Given`**: set up preconditions by calling the SUT's public interface (create a todo, seed a database, set an env var).
 - **`When`**: trigger the action under test.
-- **`Then`**: assert against an **observable output**, comparing expected → actual. If the assertion fails, raise an error (don't return false).
+- **`Then`**: assert against an **observable output**, comparing expected → actual. If the assertion fails, raise an error.
 
 Pick the manipulation style that matches the SUT:
 
@@ -52,7 +52,7 @@ The pass/fail contract (from `.agents/skills/bdd/references/verification-protoco
 
 ### 4. Execute
 
-Run the full suite. Don't stop at the first failure — run all scenarios so the report is complete.
+Run the full suite. Report every scenario before stopping — completeness over early exit.
 
 ### 5. Report
 

@@ -29,7 +29,9 @@
       "Shell(echo \"=== Skills ===\" && for d in .agents/skills/*/; do echo \"$(basename $d)\"; done && echo \"=== File count ===\" && find .agents docs .github -type f | wc -l && echo \"=== Pipeline ===\" && echo \"to-spec → domain-modeling → bdd → implement → code-review → verify\")",
       "Shell(echo \"=== All skills ===\" && for d in .agents/skills/*/; do name=$(basename $d); echo \" $name\"; done && echo \"=== All files ===\" && find .agents docs .github AGENTS.md -type f | sort && echo \"=== to-spec grilling ref ===\" && grep -n 'grilling\\|research' .agents/skills/to-spec/SKILL.md)",
       "Shell(gh:*)",
-      "Shell(git:*)"
+      "Shell(git:*)",
+      "Shell(for f in .agents/skills/*/SKILL.md; do echo \"=== $(dirname $f | xargs basename) ===\"; head -6 \"$f\"; echo; done)",
+      "Shell(for f in .agents/skills/*/SKILL.md; do echo \"=== $(basename $(dirname $f)) ===\"; grep '^## ' \"$f\"; echo; done)"
     ],
     "deny": [],
     "defaultMode": "auto-accept"

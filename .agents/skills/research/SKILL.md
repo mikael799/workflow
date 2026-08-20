@@ -1,7 +1,7 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
-when_to_use: Research a topic, gather documentation, collect API facts, delegate reading legwork to a background agent
+description: Investigate a question against primary sources and capture findings as a Markdown file with Claim/Source citations.
+when_to_use: Research a topic, gather API docs, delegate reading legwork to a background agent
 ---
 
 Spin up a **background agent** to do the research, so you keep working while it reads.

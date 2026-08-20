@@ -1,7 +1,7 @@
 ---
 name: code-review
-description: "Review a PR/diff since a fixed point (commit, branch, tag, or merge-base) along two axes as parallel background sub-agents: Standards (repo coding standards + a code-smell baseline + a reviewer checklist) vs Spec (does the code match the originating issue/spec?). Use when the user wants a PR or branch reviewed, asks to review since X, or wants code-health feedback on work-in-progress."
-when_to_use: Review a PR diff, review code since a branch or commit, get code-health feedback on work-in-progress, audit conventions and spec compliance
+description: "Review a PR or branch diff along two axes as parallel background sub-agents: Standards (repo conventions + smell baseline + checklist) vs Spec (does the code match the originating issue/spec?)."
+when_to_use: Review a PR diff, review code since a branch or commit, audit conventions and spec compliance
 ---
 
 ## When to activate
