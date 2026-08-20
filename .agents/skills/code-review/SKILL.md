@@ -33,13 +33,14 @@ On top of repo standards, the Standards axis carries two baselines (in `referenc
 
 - `references/smell-baseline.md` — code smells.
 - `references/review-checklist.md` — a categorized reviewer checklist.
+- `references/security-checklist.md` — security heuristics (input handling, auth, secrets, crypto, error handling, external calls, dependencies).
 
 Rules: **repo overrides** (a documented standard wins over a baseline); everything is a **heuristic, not a hard rule**; skip what tooling already enforces.
 
 ### 4. Spawn both sub-agents in parallel
-**Standards sub-agent prompt**: the diff command + commit list; the standards-source files found; instructions to read both reference files as the rubric; and:
+**Standards sub-agent prompt**: the diff command + commit list; the standards-source files found; instructions to read all three reference files as the rubric; and:
 
-> Report, per file/hunk where relevant: (a) documented-standard violations — cite the standard (file + rule); (b) baseline findings — name the category and quote the hunk. Flag **Complexity** and **Cleanup** (dead code, unused imports, stale TODO/FIXME, deprecated docs) explicitly. Breaches of documented standards are violations; baseline smells/checks are judgement calls. Skip tooling-enforced items. Under 400 words.
+> Report, per file/hunk where relevant: (a) documented-standard violations — cite the standard (file + rule); (b) baseline findings — name the category and quote the hunk. Flag **Complexity**, **Cleanup** (dead code, unused imports, stale TODO/FIXME, deprecated docs), and **Security** (injection, auth bypass, secrets, crypto misuse) explicitly. Breaches of documented standards are violations; baseline smells/checks are judgement calls. Skip tooling-enforced items (linters, SAST, dependency scanners). Under 400 words.
 
 **Spec sub-agent prompt**: the diff command + commit list; the spec path/contents; and:
 
