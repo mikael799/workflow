@@ -32,7 +32,8 @@
       "Shell(git:*)",
       "Shell(for f in .agents/skills/*/SKILL.md; do echo \"=== $(dirname $f | xargs basename) ===\"; head -6 \"$f\"; echo; done)",
       "Shell(for f in .agents/skills/*/SKILL.md; do echo \"=== $(basename $(dirname $f)) ===\"; grep '^## ' \"$f\"; echo; done)",
-      "Shell(for f in .agents/skills/*/SKILL.md; do skill=$(basename $(dirname \"$f\")); echo \"--- $skill ---\"; head -5 \"$f\" | grep -E '^(name|description|when_to_use|disable-model-invocation)' | sed 's/^/ /'; done)"
+      "Shell(for f in .agents/skills/*/SKILL.md; do skill=$(basename $(dirname \"$f\")); echo \"--- $skill ---\"; head -5 \"$f\" | grep -E '^(name|description|when_to_use|disable-model-invocation)' | sed 's/^/ /'; done)",
+      "Shell(echo \"=== Skills ===\" && for d in .agents/skills/*/; do skill=$(basename \"$d\"); refs=$(find \"$d/references\" -type f 2>/dev/null | wc -l | tr -d ' '); echo \" $skill ($([ -f \"$d/SKILL.md\" ] && wc -l < \"$d/SKILL.md\" | tr -d ' ') lines, $refs refs)\"; done && echo \"=== Research docs ===\" && ls docs/research/)"
     ],
     "deny": [],
     "defaultMode": "auto-accept"
