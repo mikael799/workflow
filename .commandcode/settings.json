@@ -32,8 +32,7 @@
       "Shell(for:*)",
       "Shell(do:*)",
       "Shell(done:*)",
-      "Shell([:*)",
-      "Shell(node -e \"JSON.parse(require('fs').readFileSync('.commandcode/settings.json','utf8')); console.log('JSON valid')\")"
+      "Shell([:*)"
     ],
     "deny": [],
     "defaultMode": "auto-accept"
