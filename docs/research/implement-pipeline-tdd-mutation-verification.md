@@ -3,7 +3,7 @@
 
 ## Scope & sources
 
-This report answers: how should an `implement` skill work in an agentic pipeline — TDD (red-green-refactor) driven from Gherkin specs, mutation testing as a hardening step, and deterministic verification from QA docs — and how do these agents compose in a loop?
+This report answers: how should an `implement` skill work in an agentic pipeline — TDD (red-green-refactor) driven from Gherkin specs, mutation testing as a hardening step, and deterministic acceptance from QA docs — and how do these agents compose in a loop?
 
 Primary sources consulted: Matt Pocock's `implement` and `tdd` skills; Martin Fowler's "TDD in the agent loop"; the Encyclopedia of Agentic Coding Patterns on Spec-Driven Development and Verification Loop; Stryker Mutator docs; "Domain-Driven Design for AI Coding Agents" (learninternetgrow.com).
 
@@ -41,8 +41,8 @@ Primary sources consulted: Matt Pocock's `implement` and `tdd` skills; Martin Fo
   _Source: https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md ("Implement the work described by the user in the spec or tickets. Use /tdd where possible, at pre-agreed seams. Run typechecking regularly, single test files regularly, and the full test suite once at the end. Once done, use /code-review to review the work. Commit.")_
 - **Claim:** The implement skill has `disable-model-invocation: true` — it is user-invoked because it represents a full implementation commitment that the user initiates, not something the agent auto-triggers.
   _Source: https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md (frontmatter: `disable-model-invocation: true`)_
-- **Claim:** The implement skill is the **outer loop** that composes inner-loop skills: TDD (red-green per scenario), code-review (standards + spec), mutation-testing (hardening), and verification (deterministic pass/fail). If any inner loop fails, the orchestrator retries the sequence.
-  _Source: Matt Pocock implement skill (calls tdd + code-review); our bdd skill's downstream handoff (TDD, mutation-testing, verification agents); https://aipatternbook.com/verification-loop (spec supplies criteria the verification loop checks against)_
+- **Claim:** The implement skill is the **outer loop** that composes inner-loop skills: TDD (red-green per scenario), code-review (standards + spec), mutation-testing (hardening), and acceptance (deterministic pass/fail). If any inner loop fails, the orchestrator retries the sequence.
+  _Source: Matt Pocock implement skill (calls tdd + code-review); our bdd skill's downstream handoff (TDD, mutation-testing, acceptance agents); https://aipatternbook.com/verification-loop (spec supplies criteria the acceptance loop checks against)_
 
 ## 4. MUTATION TESTING AS HARDENING
 
@@ -55,7 +55,7 @@ Primary sources consulted: Matt Pocock's `implement` and `tdd` skills; Martin Fo
 
 ## 5. VERIFICATION LOOP (deterministic pass/fail)
 
-- **Claim:** The verification step translates Gherkin/feature files into step definitions that manipulate the system under test (SUT) and produces a deterministic pass/fail verdict. The spec supplies the criteria the verification loop checks against.
+- **Claim:** The acceptance step translates Gherkin/feature files into step definitions that manipulate the system under test (SUT) and produces a deterministic pass/fail verdict. The spec supplies the criteria the acceptance loop checks against.
   _Source: https://aipatternbook.com/verification-loop ("The spec supplies the criteria the verification loop checks against"); our bdd skill's downstream handoff ("Verification agent translates Gherkin → step definitions → SUT manipulation → deterministic pass/fail")_
 - **Claim:** Pass/fail is determined by assertions (not confidence scores). A scenario is successful only when all steps pass and all hooks pass with no exceptions. Missing step definitions surface as UNDEFINED; ambiguous matches as AMBIGUOUS — making the spec's lack of automation explicit.
   _Source: https://github.com/cucumber/messages blob/main/jsonschema/messages.md (TestRunFinished.success); https://cucumber.io/docs/cucumber/checking-assertions_

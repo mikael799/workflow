@@ -1,5 +1,5 @@
 # Verification protocol
-How a downstream verification agent translates QA/Gherkin artifacts into a deterministic pass/fail result against the SUT.
+How a downstream acceptance agent translates QA/Gherkin artifacts into a deterministic pass/fail result against the SUT.
 
 ## Translation
 1. Each Gherkin `Scenario` → a `TestCase`. `Scenario Outline` + `Examples` → one TestCase per row.
@@ -21,6 +21,6 @@ How a downstream verification agent translates QA/Gherkin artifacts into a deter
 - Hooks may be scoped by tag expression.
 
 ## Agent responsibilities
-- The qa-spec-author must document, in the QA spec, which outputs are observable (the `Then` targets) so the verification agent can assert on them.
-- Edge cases and boundary scenarios become explicit test cases the verification script must cover.
+- The qa-spec-author must document, in the QA spec, which outputs are observable (the `Then` targets) so the acceptance agent can assert on them.
+- Edge cases and boundary scenarios become explicit test cases the acceptance script must cover.
 - Unresolvable questions must be flagged — do not author scenarios for unknowns.

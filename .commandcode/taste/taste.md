@@ -37,4 +37,4 @@
 
 - `.commandcode/` is the project's configuration directory — `.commandcode/settings.json` holds project settings and `.commandcode/taste/` stores learned preferences. Confidence: 0.85
 - Wants to build their own version of a "wayfinder"-style skill within the agent pipeline, extending existing skill patterns rather than starting from scratch. Confidence: 0.95
-- Prefers concise, methodology-aligned names for agent skills (e.g., `bdd`, `to-spec`, `wayfinder`): short, domain-specific names that describe what the skill does. Confidence: 0.8
+- Prefers concise, methodology-aligned names for agent skills that are self-explanatory and describe the action, not just the outcome — objected to `verify` as vague ("verify what?") and stated commands should "make sense" and "describe what they do." Examples: `bdd`, `to-spec`, `wayfinder`. Confidence: 0.85

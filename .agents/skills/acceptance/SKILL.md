@@ -1,15 +1,15 @@
 ---
-name: verify
-description: Translate Gherkin scenarios into deterministic verification scripts that manipulate the SUT and produce hard pass/fail per scenario. Called by /implement in its verification step.
-when_to_use: Verify implementation against Gherkin, run deterministic test scripts
+name: acceptance
+description: Translate Gherkin scenarios into deterministic acceptance scripts that manipulate the SUT and produce hard pass/fail per scenario. Called by /implement in its acceptance step.
+when_to_use: Run acceptance criteria against the SUT, execute Gherkin scenarios, validate implementation deterministically
 ---
 
 Translation → Execution → Assertion. Your job is to turn Gherkin scenarios into scripts that **touch the real system** and produce hard pass/fail — not confidence scores, not prose summaries.
 
 ## When to activate
 
-- Called by `/implement` in its verification step (step 6).
-- User says "verify this against the spec" or "run the Gherkin scenarios."
+- Called by `/implement` in its acceptance step (step 6).
+- User says "run the Gherkin scenarios" or "acceptance-test this."
 - A `ready-for-agent` spec and Gherkin files exist in `docs/specs/` and `docs/gherkin/`.
 
 ## Process
@@ -66,8 +66,8 @@ Summary: X scenarios passed, Y failed, Z total. No confidence scores. No prose f
 ## Loop structure
 
 - **TDD** writes *unit-level* tests at seams during development (the inner loop of `implement`).
-- **verify** writes *end-to-end* tests at the SUT boundary (a hardening loop).
-- **verify** is called by `implement` after code review. If scenarios fail, `implement` loops back to TDD with new failing tests — then re-verifies.
+- **acceptance** writes *end-to-end* tests at the SUT boundary (a hardening loop).
+- **acceptance** is called by `implement` after code review. If scenarios fail, `implement` loops back to TDD with new failing tests — then re-runs acceptance.
 
 You iterate until **all** scenarios pass deterministically, not until confidence is "high enough."
 

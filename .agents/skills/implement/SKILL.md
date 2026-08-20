@@ -52,9 +52,9 @@ Call `/code-review`. Fix violations. If fixes change behavior, re-run the affect
 
 Run Stryker (or equivalent) at a `<mutation-score-threshold>`% minimum. For each surviving mutant: write a test that kills it, re-run, repeat until the threshold is met.
 
-### 6. Verification (deterministic)
+### 6. Acceptance (deterministic)
 
-Translate the Gherkin scenarios into a verification script that manipulates the SUT and asserts outcomes. Iterate until all scenarios pass deterministically — don't trust confidence scores, assert against domain invariants.
+Translate the Gherkin scenarios into an acceptance script that manipulates the SUT and asserts outcomes. Iterate until all scenarios pass deterministically — don't trust confidence scores, assert against domain invariants.
 
 ### 7. Commit
 
@@ -69,5 +69,5 @@ Input: spec at `docs/specs/scheduled-posts.md` + Gherkin at `docs/gherkin/schedu
 - **Checks:** typecheck passes, full suite green (3 passing scenarios).
 - **Code review:** `/code-review` flags an unused import — fixed.
 - **Mutation:** Stryker finds surviving mutant in date validation — writes a test, mutation score rises to 85%.
-- **Verification:** verification script runs all 3 scenarios against the SUT — all pass.
+- **Acceptance:** acceptance script runs all 3 scenarios against the SUT — all pass.
 - **Commit:** everything to `feature/scheduled-posts`.

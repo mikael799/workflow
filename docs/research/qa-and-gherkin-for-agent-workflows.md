@@ -3,7 +3,7 @@
 
 ## Scope & sources note
 
-This report answers four author-specified questions: (1) what a QA specification document should contain when its consumers are downstream automation agents (TDD/verification agents), (2) Gherkin syntax and keyword/naming conventions, (3) how feature files act as executable specifications and a single source of truth, and (4) how a verification agent translates those artifacts into a deterministic pass/fail script against the system under test (SUT).
+This report answers four author-specified questions: (1) what a QA specification document should contain when its consumers are downstream automation agents (TDD/acceptance agents), (2) Gherkin syntax and keyword/naming conventions, (3) how feature files act as executable specifications and a single source of truth, and (4) how an acceptance agent translates those artifacts into a deterministic pass/fail script against the system under test (SUT).
 
 Primary sources consulted and retrieved successfully are listed in the canonical appendix. Two items named in the brief could not be located as canonical BDD primary sources — they are flagged explicitly in the *Inaccessible / unlocated sources* appendix rather than substituted with secondary write-ups.
 

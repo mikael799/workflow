@@ -5,7 +5,7 @@ A set of lean, agent-orchestrated skills for BDD discovery, DDD domain modeling,
 ## Pipeline
 
 ```
-/to-spec → /domain-modeling → /bdd → /implement → /code-review → /verify
+/to-spec → /domain-modeling → /bdd → /implement → /code-review → /acceptance
 ```
 
 - **to-spec** — chart a discovery map from loose requirements into `ready-for-agent` specs
