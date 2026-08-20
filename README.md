@@ -85,3 +85,13 @@ your-project/
 - **Single source of truth**: each concept defined once
 - **Positive framing**: instructions say what to do, not what to avoid
 - **One source of truth per meaning**: no duplicated rationale
+
+## Influences
+
+This pipeline synthesizes three streams:
+
+- **Matt Pocock's skills methodology** — the skill file structure (`SKILL.md` with progressive disclosure via `references/`), the agent pipeline concept, and the `to-spec` → `bdd` → `implement` flow
+- **Robert C. Martin's clean architecture** — separation of concerns, test seams, the dependency inversion principle (tests at boundaries, not internals), and the test pyramid
+- **Eric Evans' DDD** — bounded contexts, ubiquitous language, anti-corruption layers, and context mapping
+
+See `docs/research/` for the primary-source research that grounded these integrations.

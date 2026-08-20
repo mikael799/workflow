@@ -38,7 +38,12 @@
       "Shell(rm:*)",
       "Shell(rmdir .agents/skills/verify 2>/dev/null; echo \"=== verify dir exists? ===\" && ls .agents/skills/verify/ 2>&1 && echo \"=== acceptance dir ===\" && ls .agents/skills/acceptance/ && echo \"=== all skills ===\" && for d in .agents/skills/*/; do s=$(basename \"$d\"); echo \" $s\"; done)",
       "Shell(echo \"=== acceptance dir ===\" && ls .agents/skills/acceptance/ && echo \"=== all skills ===\" && for d in .agents/skills/*/; do s=$(basename \"$d\"); echo \" $s\"; done && echo \"=== references check ===\" && find .agents/skills -name '*.md' -path '*/references/*' | sort)",
-      "Shell(chmod:*)"
+      "Shell(chmod:*)",
+      "Shell(for:*)",
+      "Shell(do:*)",
+      "Shell(done:*)",
+      "Shell([:*)",
+      "Shell(bash -n scripts/install-skills.sh)"
     ],
     "deny": [],
     "defaultMode": "auto-accept"
