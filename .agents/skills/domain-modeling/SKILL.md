@@ -1,10 +1,10 @@
 ---
 name: domain-modeling
-description: Actively build and sharpen a project's domain model: challenge terms against the glossary, sharpen fuzzy language, stress-test with scenarios, and create or update CONTEXT.md and ADRs. Use when discussing codebase terminology, recording an architectural decision, or stress-testing a domain concept against code.
-when_to_use: Update domain model, create CONTEXT.md glossary, record an ADR, sharpen fuzzy terms, challenge vocabulary, stress-test domain concepts, domain modeling
+description: Actively build and sharpen a project's domain model: challenge terms against the glossary, sharpen fuzzy language, and update CONTEXT.md and ADRs.
+when_to_use: Sharpen fuzzy terms, record an ADR, stress-test a domain concept
 ---
 
-You don't just read `CONTEXT.md` for vocabulary — that's a one-line habit any skill can do. This is the **active** discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. This skill is for when you're changing the model, not just consuming it.
+This is the **active** discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. It's for when you're changing the model, not just consuming it.
 
 ## File structure
 

@@ -1,7 +1,7 @@
 ---
 name: tdd
-description: Drive test-first development in red-green cycles from Gherkin scenarios. Write a failing test that asserts the spec's expected behavior, then write the minimal code to make it pass. Called by implement as the inner work loop.
-when_to_use: TDD red-green, write tests first, drive implementation from Gherkin, test-first development, red-green-refactor, failing test, minimal implementation
+description: Drive test-first development in red-green cycles from Gherkin scenarios, writing a failing test then minimal code to pass. Called by implement as the inner work loop.
+when_to_use: TDD red-green, drive implementation from Gherkin
 ---
 
 Called by `/implement` to drive the red-green loop for each Gherkin scenario. Write tests that encode the spec's expected behavior, then write the minimum code to make them pass.
@@ -36,7 +36,7 @@ For each scenario, in order:
 
 3. Repeat until all scenarios pass green.
 
-**Anti-patterns to avoid:**
+**Anti-patterns:**
 
 - **Implementation-coupled** — mocking internal collaborators or testing private methods. The tell: the test breaks when you refactor but behavior hasn't changed.
 - **Tautological** — the expected value restates the implementation (e.g. `expect(sum).toBe(items.reduce((a, b) => a + b, 0))`). It passes by construction and can never disagree with the code.
@@ -44,7 +44,7 @@ For each scenario, in order:
 
 ### 4. Defer refactoring
 
-Refactoring belongs to `/code-review`, not this loop. Don't clean up here — the test suite is the safety net for the review stage.
+Refactoring belongs to `/code-review`. Leave the test suite clean as the safety net for the review stage.
 
 ## Worked example
 

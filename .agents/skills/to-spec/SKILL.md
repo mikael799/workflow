@@ -1,7 +1,7 @@
 ---
 name: to-spec
-description: Chart a BDD discovery map from a loose requirement to a ready-for-agent spec, resolving discovery questions one at a time until rules, examples, and edge cases are surfaced for /bdd to turn into Gherkin. Use when a requirement needs refinement into acceptance criteria before testing.
-when_to_use: Refine a loose requirement into a spec, run BDD discovery, surface rules and edge cases, prepare acceptance criteria for Gherkin, discover examples from a product question
+description: Chart a BDD discovery map from a loose requirement to a ready-for-agent spec, resolving discovery questions one at a time until the path to Gherkin is visible.
+when_to_use: Refine a loose requirement into a spec, discover examples from a product question
 disable-model-invocation: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: implement
-description: Drive a ready-for-agent spec through implementation — TDD red-green per Gherkin scenario, type checking, code review, mutation testing, and deterministic verification in sequence, committing on success. Use when a spec and Gherkin files exist and the user wants the feature built end-to-end.
-when_to_use: Implement a spec, build from Gherkin, TDD red-green, run mutation testing, verify implementation, commit feature work, build and test from BDD specs
+description: Drive a ready-for-agent spec through implementation — TDD, code review, mutation testing, and verification in sequence, committing on success.
+when_to_use: Implement a ready-for-agent spec end-to-end, build from Gherkin
 disable-model-invocation: true
 ---
 
