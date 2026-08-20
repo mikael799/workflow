@@ -12,7 +12,7 @@ This command is informed by the project's domain model in `CONTEXT.md` and prior
 ## When to activate
 
 - User says "improve the architecture" or "scan for deepening opportunities."
-- After `/verify` — once a feature is implemented, look for systemic friction.
+- After `/acceptance` — once a feature is implemented and verified, look for systemic friction.
 - The user wants a visual report of architectural candidates before refactoring.
 
 ## Process

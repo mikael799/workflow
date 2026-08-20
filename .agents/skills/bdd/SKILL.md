@@ -8,7 +8,7 @@ when_to_use: Create BDD specs from requirements, author Gherkin, capture accepta
 Two artifacts that downstream agents consume as the single source of truth:
 
 1. **QA spec** — Markdown at `docs/qa/<feature>.md`. Captures discovery (Example Mapping: rules/examples/questions), edge cases, acceptance criteria, scope, traceability, and verification hooks.
-2. **Gherkin** — `.feature` files at `docs/gherkin/`. Executable specs for TDD and verification agents.
+2. **Gherkin** — `.feature` files at `docs/gherkin/`. Executable specs for TDD and acceptance agents.
 
 ## When to activate
 - User wants QA documentation or Gherkin feature files written.
@@ -69,7 +69,7 @@ The QA spec + `.feature` files are the single source of truth consumed by:
 - TDD agent (writes failing tests first, then implementation)
 - Code-review agent
 - Mutation-testing agent
-- Verification agent (translates Gherkin → step definitions → SUT manipulation → deterministic pass/fail)
+- Acceptance agent (translates Gherkin → step definitions → SUT manipulation → deterministic pass/fail)
 
 ## Worked example
 Input: "As an admin, export users to CSV."
