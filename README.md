@@ -1,0 +1,87 @@
+# Agent Skills Pipeline
+
+Lean, agent-orchestrated skills for **BDD** discovery, **DDD** domain modeling, **TDD** with mutation testing, and code review — integrated with GitHub for issue/PR workflow.
+
+## Quick start
+
+Install into any project with one command:
+
+```bash
+curl -sSL https://raw.githubusercontent.com/mikael799/workflow/main/scripts/install-skills.sh | bash
+```
+
+Or manually copy:
+
+```bash
+git clone --depth 1 https://github.com/mikael799/workflow.git /tmp/skills
+cp -R /tmp/skills/.agents /your-project/.agents
+cp /tmp/skills/AGENTS.md /your-project/
+cp -R /tmp/skills/.github /your-project/
+cp /tmp/skills/.commandcode/settings.json /your-project/.commandcode/
+cp /tmp/skills/.gitignore /your-project/
+```
+
+## Pipeline
+
+```
+/to-spec → /domain-modeling → /grilling → /threat-model → /bdd → /implement → /code-review → /acceptance → /improve-codebase-architecture
+```
+
+Left to right is the happy path; `threat-model` is called in-parallel by `to-spec`, `bdd`, and `code-review`. `research` is called on-demand by `to-spec` and `improve-codebase-architecture`. `ci-cd` is a standalone setup skill.
+
+### Skill summary
+
+| Skill | Type | What it does |
+|---|---|---|
+| `to-spec` | user | Discovery map from loose requirement → ready-for-agent spec |
+| `domain-modeling` | model | `CONTEXT.md` glossary, ADRs, bounded contexts, context mapping |
+| `grilling` | model | One-round Socratic Q&A to resolve discovery tickets |
+| `threat-model` | model | STRIDE threat modeling, DREAD scoring, security Gherkin scenarios |
+| `bdd` | model | Gherkin feature files + QA specs from ready-for-agent specs |
+| `implement` | user | Orchestrates TDD → code-review → acceptance → mutation → commit |
+| `tdd` | sub-skill | Red-green TDD per Gherkin scenario (inner loop of `implement`) |
+| `code-review` | model | Two-axis review: Standards (conventions + smells + security) vs Spec |
+| `acceptance` | model | Gherkin → SUT scripts → hard pass/fail (deterministic) |
+| `improve-codebase-architecture` | user | HTML report of deepening opportunities + grilling loop |
+| `ci-cd` | user | GitHub Actions test workflow, Dependabot, PR review trigger |
+| `research` | user | Background agent research → Claim/Source findings doc |
+
+**User-invoked** skills require explicit `/skill-name` invocation. **Model-invoked** skills can be called by other skills or invoked directly.
+
+## How to use
+
+1. **Start a feature**: `/to-spec` with a loose requirement ("I want users to share todos")
+2. **Threat model**: `threat-model` is called during discovery to identify security scenarios
+3. **Write specs**: `/bdd` reads the spec, writes Gherkin + QA doc
+4. **Build**: `/implement` runs TDD → code-review → acceptance → mutation, then commits
+5. **Improve**: `/improve-codebase-architecture` scans the codebase for deeper modules
+6. **Set up CI**: `/ci-cd` creates GitHub Actions workflows + Dependabot
+
+## Project layout
+
+```
+your-project/
+├── .agents/skills/      ← all skills (copied from here)
+├── .github/             ← issue/PR templates + workflows (created by ci-cd)
+├── .commandcode/        ← agent permissions config
+├── AGENTS.md            ← this project's instructions
+├── CONTEXT.md           ← ubiquitous language (created by domain-modeling)
+├── docs/
+│   ├── research/        ← research findings (Claim/Source)
+│   ├── specs/           ← ready-for-agent specs + discovery maps
+│   ├── qa/              ← QA spec documents
+│   ├── gherkin/         ← .feature files
+│   ├── verify/          ← acceptance step definitions
+│   └── adr/             ← Architecture Decision Records
+├── src/                 ← your code (created by implement)
+└── tests/               ← your tests (created by tdd)
+```
+
+## Design principles
+
+- **Lean**: each skill is under 500 lines; detail lives in `references/`
+- **Self-documenting names**: `to-spec`, `grilling`, `bdd`, `acceptance` — the name describes the action
+- **Progressive disclosure**: reference material behind pointers, not inline
+- **Single source of truth**: each concept defined once
+- **Positive framing**: instructions say what to do, not what to avoid
+- **One source of truth per meaning**: no duplicated rationale

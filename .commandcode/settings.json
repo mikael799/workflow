@@ -37,7 +37,8 @@
       "Shell(echo \"=== All skills ===\" && for d in .agents/skills/*/; do skill=$(basename \"$d\"); lines=$(wc -l < \"$d/SKILL.md\" | tr -d ' '); disabled=$([ -f \"$d/SKILL.md\" ] && grep -q 'disable-model-invocation' \"$d/SKILL.md\" && echo 'user-invoked' || echo 'model-invoked'); refs=$(find \"$d/references\" -type f 2>/dev/null | wc -l | tr -d ' '); echo \" $skill — $lines lines, $refs refs, $disabled\"; done && echo \"=== References ===\" && find .agents/skills -path '*/references/*' -type f | sort)",
       "Shell(rm:*)",
       "Shell(rmdir .agents/skills/verify 2>/dev/null; echo \"=== verify dir exists? ===\" && ls .agents/skills/verify/ 2>&1 && echo \"=== acceptance dir ===\" && ls .agents/skills/acceptance/ && echo \"=== all skills ===\" && for d in .agents/skills/*/; do s=$(basename \"$d\"); echo \" $s\"; done)",
-      "Shell(echo \"=== acceptance dir ===\" && ls .agents/skills/acceptance/ && echo \"=== all skills ===\" && for d in .agents/skills/*/; do s=$(basename \"$d\"); echo \" $s\"; done && echo \"=== references check ===\" && find .agents/skills -name '*.md' -path '*/references/*' | sort)"
+      "Shell(echo \"=== acceptance dir ===\" && ls .agents/skills/acceptance/ && echo \"=== all skills ===\" && for d in .agents/skills/*/; do s=$(basename \"$d\"); echo \" $s\"; done && echo \"=== references check ===\" && find .agents/skills -name '*.md' -path '*/references/*' | sort)",
+      "Shell(chmod:*)"
     ],
     "deny": [],
     "defaultMode": "auto-accept"
