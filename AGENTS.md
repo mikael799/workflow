@@ -36,6 +36,17 @@ CONTEXT.md                        — ubiquitous language glossary
 - Research findings go in `docs/research/` with Claim/Source format
 - ADRs created only when: hard to reverse, surprising without context, real trade-off
 
+## Commit conventions
+
+Use Conventional Commits: `type(scope): subject`.
+
+- **feat(skill):** adding or refactoring a skill
+- **docs:** documentation, AGENTS.md, research notes
+- **fix:** bug fixes
+- **chore:** tooling, config, dependencies
+
+Link issues and PRs with `fixes #NNN` in the body. PRs that close issues use the same syntax in their body — GitHub auto-closes on merge.
+
 ## GitHub workflow
 
 - Planning tickets → GitHub Issues (discovery map + child tickets)
