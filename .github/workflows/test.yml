@@ -20,6 +20,7 @@ jobs:
           cache: 'npm'
           cache-dependency-path: examples/pokedex/package-lock.json
       - run: npm ci
+      - run: npx react-router typegen
       - run: npx tsc -b --noEmit
       - run: npx oxlint
       - run: npx vitest run
