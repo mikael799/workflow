@@ -1,0 +1,43 @@
+## Destination
+
+Specify the Browse & Search Pokemon List feature as a ready-for-agent spec.
+
+- **Spec:** [browse-search-pokemon-list.md](./browse-search-pokemon-list.md) — tagged `ready-for-agent`.
+
+## Notes
+
+- First pokedex showcase feature; drives the agent skills pipeline end-to-end.
+- Working directory for this feature is `examples/pokedex/`; skill-relative paths resolve under it: `CONTEXT.md`, `docs/{specs,gherkin,qa,adr,agents,research}/`, `src/`, `tests/`, `.github/`.
+- Issue tracker backend: `local-markdown` (set by `/setup`); frontier tickets are tracked inline in this map, no GitHub issues. See `docs/agents/issue-tracker.md`.
+- Stack locked: React/TS + React Router, tested via Playwright E2E at the browser DOM seam (taste: Playwright for React/TS web apps; test-pyramid: web app → E2E at UI seam).
+- Data source (resolved): PokeAPI fetch-and-cache at seed time into a local dataset; serve local at runtime. Findings: `docs/research/pokeapi-data-source-findings.md`.
+- `CONTEXT.md` will be created by `/domain-modeling` (key terms: Pokemon, National Pokédex number, browse, search, page).
+- Parallel skills: `/threat-model` consults this map for security Gherkin (runs in parallel before/through `/bdd`).
+- Pipeline order: `/to-spec` → (`/domain-modeling`, `/threat-model`) → `/bdd` → `/implement` → `/code-review` → `/acceptance` → `/ci-cd`.
+
+## Decisions so far
+
+- **Data source**: PokeAPI is public/no-auth/no hard rate limit, but its `pokemon` list endpoint returns only `name`+`url` (dex number derivable from the URL; types/sprite need a detail fetch) and Fair Use mandates local caching. → Fetch-and-cache at seed time into a local dataset; serve local at runtime.
+- **seen vs all**: Show all Pokemon (no unlock/"seen" gating) for this slice; trainer seen-state is a future feature. Search matches unseen species (they appear in results).
+- **criteria/behaviors**: Search = name only, case-insensitive, partial; browse = 20/page, discrete pages, new search resets to page 1; no type/region filtering. List + results sorted by national dex number.
+- **search examples**: Case-insensitive partial match; no matches → "no results" empty state; partial "pika" → all matches (Pikachu, Pichu, …) sorted by dex number.
+- **sprites**: Served from the seeded dataset (URLs point at `raw.githubusercontent.com`), lazy-loaded with a placeholder; alt text = Pokemon name.
+
+## Frontier
+
+All frontier tickets are resolved (see Decisions so far).
+
+## Fog
+
+- National Pokédex entries vs. regional forms (Alolan/Galarian) cause name/identifier collisions; punned names out of scope for this slice.
+- Responsive/mobile behavior and viewport-specific pagination (deferred).
+
+## Out of scope
+
+- Pokemon detail view (stats, moves, type effectiveness).
+- Catching, training, or trainer progression state.
+- Evolution-line visualization and battle/type-effectiveness.
+- Shiny hunting / variant tracking.
+- Authentication or user accounts.
+- Backend API (data is a local seeded dataset; no live API calls in the app this slice).
+- Offline-first PWA; list virtualization (not needed at 20/page).
