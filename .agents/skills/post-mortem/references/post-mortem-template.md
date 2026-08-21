@@ -20,7 +20,7 @@
 
 ## Root cause (Five Whys)
 
-> Reference `five-whys.md` for the checklist and escalation rules.
+> Stop test: if the answer names a person or a typo, ask "why?" one more time. Escalate to a barrier check if the incident is multi-causal or you can't reach a systemic cause in 5 whys (see `barrier-analysis.md`).
 
 1. **Why did <symptom> happen?** → *<answer — fact, not a person>*
 2. **Why did that happen?** → *<answer>*

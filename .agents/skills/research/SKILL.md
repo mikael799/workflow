@@ -4,6 +4,11 @@ description: Investigate a question against primary sources and capture findings
 when_to_use: Research a topic, gather API docs, delegate reading legwork to a background agent
 ---
 
+## When to activate
+
+- The user asks you to research a question against primary/authoritative sources and capture findings.
+- You need to delegate the reading/investigation to a background agent while keeping context free for other work.
+
 Spin up a **background agent** to do the research, so you keep working while it reads.
 
 ## Process
@@ -18,7 +23,7 @@ Spin up a **background agent** to do the research, so you keep working while it 
 - If a primary source is inaccessible or paywalled, note that explicitly (with the URL) rather than substituting a secondary source.
 - If sources conflict, report each position with its source and flag the discrepancy rather than silently picking one.
 
-## Examples
+## Worked example
 
 Each finding should follow this pattern:
 

@@ -44,17 +44,7 @@ Step definitions **call the SUT's public interface** — never reach into intern
 - **`When`**: trigger the action under test.
 - **`Then`**: assert against an **observable output**, comparing expected → actual. If the assertion fails, raise an error.
 
-Pick the manipulation style that matches the SUT:
-
-- **CLI**: step defs shell out to the entry point.
-- **HTTP API**: step defs send requests and inspect responses.
-- **Library**: step defs call public functions and inspect return values.
-- **Web app**: tests drive the browser through the user's outer interface. For a web-app SUT, use **Playwright** to map Given/When/Then onto navigation + interaction + assertion.
-  - Locators: use built-in methods (`getByRole`, `getByTestId`, `getByText`) — prefer user-facing attributes over CSS classes.
-  - Assertions: use **web-first, auto-waiting assertions** (`expect(loc).toBeVisible()`), never `expect(await loc.isVisible()).toBe(true)`.
-  - Isolation: start each test with `beforeEach` + `page.goto`.
-  - Debugging: on CI failure, use `trace: 'on-first-retry'` + the trace viewer.
-  - Sharding: split CI runs with `--shard`.
+**Pick the manipulation style that matches the SUT** — CLI (shell out to the entry point); HTTP API (send requests, inspect responses); Library (call public functions); Web app (drive the browser through the user's outer interface). For a web-app SUT, use Playwright (style + realization in `references/playwright-acceptance.md`).
 
 The pass/fail contract (from `.agents/skills/bdd/references/verification-protocol.md`):
 
@@ -139,28 +129,4 @@ Feature: Admin CSV export
 4 steps (4 passed)
 ```
 
-### Web app (Playwright) realization
-
-For a web SUT — the project's case (Playwright is the E2E tool) — each Gherkin `Scenario` maps to one Playwright `test` rather than a Cucumber step-definition registry. `Given` = navigation/setup, `When` = interaction, `Then` = a web-first assertion; a `Scenario Outline` + `Examples` table becomes one test per row (or a data-driven `test.for(...)`).
-
-```gherkin
-Feature: Browse pokemon list
-  Scenario: First page shows 20 pokemon
-    Given the trainer is on the pokedex home page
-    When the trainer loads the pokemon list
-    Then the trainer sees 20 pokemon cards
-```
-
-```typescript
-import { test, expect } from '@playwright/test'
-
-test('First page shows 20 pokemon', async ({ page }) => {
-  await page.goto('/')                                   // Given
-  const cards = page.getByTestId('pokemon-card')
-  await page.getByTestId('pokemon-list').waitFor()      // When: list rendered
-  await expect(cards).toHaveCount(20)                   // Then (web-first, auto-waiting)
-  await expect(cards.first()).toContainText('bulbasaur')
-})
-```
-
-Execution: `npx playwright test`. A scenario passes only when every web-first assertion holds without raising; it fails on the first raised error. Debug CI failures with `trace: 'on-first-retry'` (set in `playwright.config.ts`) + the trace viewer, and shard with `--shard`.
+See `references/playwright-acceptance.md` for the Playwright style rules and a full web-app worked realization (Given/When/Then → navigation/interaction/assertion, web-first assertions, isolation, tracing, sharding).
