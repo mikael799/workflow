@@ -6,3 +6,5 @@ build/
 .scratch/
 *.log
 
+# Command Code
+.commandcode/taste/
