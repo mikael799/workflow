@@ -3,12 +3,18 @@ Use this to verify the QA spec + Gherkin are complete before handing to downstre
 
 ## Gherkin
 - [ ] One `Feature:` per `.feature` file; first keyword is `Feature:`.
-- [ ] `Background` used for shared Given steps; ≤4 lines; vivid.
-- [ ] Each Scenario has 3–5 steps; one behaviour per scenario.
-- [ ] Steps structured Given → When → Then; `Then` targets an observable output.
+- [ ] Feature description documents business rules or user story — not a pointless restatement of the title.
+- [ ] `Background` used only for Given steps shared verbatim across **every** scenario; ≤4 lines; vivid (named actors).
+- [ ] `Rule` keyword groups scenarios by business rule for larger features.
+- [ ] Each Scenario has 3–5 steps; **one `When` / one `Then`** (one behaviour per scenario).
+- [ ] Steps are **declarative** (describe *what*), not procedural UI clicks (*how* — "click", "type", "visit").
+- [ ] No "I" pronoun; actors are named and role-based (e.g. "the trainer", "Alice").
+- [ ] Concrete, realistic example data — not vague placeholders ("User 1", "some data").
+- [ ] `Then` steps assert on **observable output** (UI text, URL, response) — never on DB rows or internal state.
 - [ ] No duplicate step text across keywords.
-- [ ] `@tag` references external requirement/issue IDs (traceability).
+- [ ] `@tag` references external requirement/issue IDs (traceability); tags inherit to children.
 - [ ] `Scenario Outline` used for data-driven cases with at least one `Examples` table.
+- [ ] Scenario names describe the one behaviour being illustrated.
 
 ## QA spec doc (`docs/qa/<feature>.md`)
 - [ ] Feature summary + `As an <actor> / I want <feature> / So that <benefit>`.

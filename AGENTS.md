@@ -1,11 +1,13 @@
 # Workflow Skills
 
-A set of lean, agent-orchestrated skills for BDD discovery, DDD domain modeling, and code review, integrated with GitHub for issue/PR workflow.
+Lean, agent-orchestrated skills for BDD discovery, DDD domain modeling, and code review.
 
 ## Pipeline
 
 ```
 /to-spec → /domain-modeling → /bdd → /implement → /code-review → /acceptance
+                                                                              ↓ (if incident / failure)
+                                                                      /post-mortem → /to-spec (remediation)
 ```
 
 - **to-spec** — chart a discovery map from loose requirements into `ready-for-agent` specs
@@ -13,7 +15,8 @@ A set of lean, agent-orchestrated skills for BDD discovery, DDD domain modeling,
 - **bdd** — author Gherkin feature files and QA specs from ready-for-agent specs
 - **implement** — turn specs into code, open a PR
 - **code-review** — review PR diffs against project standards and acceptance criteria
-- **verify** — deterministic validation via system-manipulating scripts
+- **acceptance** — deterministic validation via system-manipulating scripts
+- **post-mortem** — blameless incident investigation; feeds remediation back into `/to-spec`
 
 ## Layout
 
