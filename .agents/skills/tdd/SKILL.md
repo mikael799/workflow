@@ -16,6 +16,8 @@ Called by `/implement` to drive the red-green loop for each Gherkin scenario. Wr
 
 ### 1. Read the Gherkin scenarios
 
+**Done when:** all scenarios are read, each Given/When/Then is identified, and the test layer is confirmed from the pyramid reference.
+
 Read `docs/gherkin/<feature>.*.feature`. For each scenario, identify:
 
 - **Given:** preconditions or setup
@@ -27,6 +29,8 @@ Read `.agents/skills/tdd/references/test-pyramid.md` to confirm which test layer
 ### 2. Confirm seams
 
 A **seam** is the public interface at which you observe behavior without reaching inside. Before writing any test, identify and confirm the seams with the user. Tests live at seams, never against internals.
+
+**Done when:** every Given/When/Then step in the scenario has a confirmed seam, and no test reaches into internals.
 
 ### 3. Red → Green (inner loop)
 

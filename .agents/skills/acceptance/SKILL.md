@@ -16,12 +16,16 @@ Translation → Execution → Assertion. Your job is to turn Gherkin scenarios i
 
 ### 1. Gather inputs
 
+**Done when:** the feature file, QA spec, and SUT boundary/type are all read.
+
 - Read `docs/gherkin/<feature>.feature` — all scenarios to cover.
 - Read `docs/qa/<feature>.md` for acceptance criteria, edge cases, and the documented **observable outputs** (what `Then` steps can assert on).
 - Read `CONTEXT.md` (if present) for ubiquitous language.
 - Inspect the SUT boundary and type (library, HTTP API, web app, CLI). See `.agents/skills/tdd/references/test-pyramid.md` for how the SUT type selects the test layer.
 
 ### 2. Map scenarios to cases
+
+**Done when:** every `Scenario` and every `Examples` row maps to a concrete case with step definitions.
 
 Follow the protocol in `.agents/skills/bdd/references/verification-protocol.md`:
 
@@ -31,6 +35,8 @@ Follow the protocol in `.agents/skills/bdd/references/verification-protocol.md`:
 - Capture groups in step text become arguments to the step function.
 
 ### 3. Write step definitions
+
+**Done when:** every scenario step has a definition that calls the SUT public interface (no internals).
 
 Step definitions **call the SUT's public interface** — never reach into internals. Each function:
 
@@ -43,7 +49,12 @@ Pick the manipulation style that matches the SUT:
 - **CLI**: step defs shell out to the entry point.
 - **HTTP API**: step defs send requests and inspect responses.
 - **Library**: step defs call public functions and inspect return values.
-- **Web app**: tests drive the browser through the user's outer interface. For a web-app SUT, use **Playwright** to map Given/When/Then onto navigation + interaction + assertion. Use built-in locators (`getByRole`, `getByTestId`, `getByText`) — prefer user-facing attributes over CSS classes; use **web-first, auto-waiting assertions** (`expect(loc).toBeVisible()`), never `expect(await loc.isVisible()).toBe(true)`; isolate each test with `beforeEach` + `page.goto`; debug CI failures with `trace: 'on-first-retry'` + the trace viewer; shard CI runs with `--shard`.
+- **Web app**: tests drive the browser through the user's outer interface. For a web-app SUT, use **Playwright** to map Given/When/Then onto navigation + interaction + assertion.
+  - Locators: use built-in methods (`getByRole`, `getByTestId`, `getByText`) — prefer user-facing attributes over CSS classes.
+  - Assertions: use **web-first, auto-waiting assertions** (`expect(loc).toBeVisible()`), never `expect(await loc.isVisible()).toBe(true)`.
+  - Isolation: start each test with `beforeEach` + `page.goto`.
+  - Debugging: on CI failure, use `trace: 'on-first-retry'` + the trace viewer.
+  - Sharding: split CI runs with `--shard`.
 
 The pass/fail contract (from `.agents/skills/bdd/references/verification-protocol.md`):
 
