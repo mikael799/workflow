@@ -44,6 +44,12 @@ For each scenario, in order:
 - **Tautological** — the expected value restates the implementation (e.g. `expect(sum).toBe(items.reduce((a, b) => a + b, 0))`). It passes by construction and can never disagree with the code.
 - **Horizontal slicing** — writing all tests first, then all implementation. Work **vertical slices** instead: one test → one implementation → repeat, each test a tracer bullet.
 
+### Tips for durable tests
+
+- **Parameterized tests for data-driven specs**: a `Scenario Outline` + `Examples` table maps to one test per row — use parameterized tests (Vitest `test.for(...)`, or `it.each` / `test.each`) rather than hand-rolled `for` loops, so each row reports as its own case.
+- **When to mock**: never mock the thing under test (let it run for real); only mock slow or non-deterministic dependencies (network requests, timers, file/DB access). Prefer real, fast implementations when they're reliable — the closer tests are to real usage, the more confidence they give.
+- **Isolate state**: start each test from a clean slate and avoid shared mutable module state between tests.
+
 ### 4. Defer refactoring
 
 Refactoring belongs to `/code-review`. Leave the test suite clean as the safety net for the review stage.

@@ -31,6 +31,7 @@ Write `.github/workflows/test.yml`:
 
 - **Triggers**: `push` to `main`, `pull_request`.
 - **Steps**: checkout → setup-language → install → typecheck → lint → test.
+- **Model every test layer you have**, not just unit: a `typecheck-lint-test` job (typecheck + lint + unit), an `e2e` job (`npm run test:e2e` with `npx playwright install --with-deps <browser>` first), and a `mutation` job (`npm run test:mutation` / `stryker run`). Only install the Playwright browsers you actually use. Gate the mutation job on `push` to `main` (not on PRs) so it informs rather than blocks.
 - Use the manifest's commands.
 
 Example (Node.js):
@@ -44,17 +45,47 @@ on:
   pull_request:
 
 jobs:
-  test:
+  typecheck-lint-test:
+    name: Typecheck, Lint & Unit Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '22'
           cache: 'npm'
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+      - run: npx tsc -b --noEmit
+      - run: npx oxlint
+      - run: npx vitest run
+
+  e2e:
+    name: E2E Tests (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - name: Install Playwright browsers
+        # browsers from playwright.config.ts projects (e.g. chromium,firefox,webkit)
+        run: npx playwright install --with-deps chromium,firefox,webkit
+      - run: npx playwright test
+
+  mutation:
+    name: Mutation Testing (Stryker)
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run test:mutation
 ```
 
 ### 3. Create the Dependabot config
@@ -89,8 +120,8 @@ Before merging: run `/code-review` on this diff.
 ## Worked example
 
 User: "Set up CI for the todo-app project."
-- Detects `package.json` with `"test": "jest"`, `"typecheck": "tsc --noEmit"`, Node 18.
-- Creates `.github/workflows/test.yml` (checkout + setup-node + ci + typecheck + test).
+- Detects `package.json` with `"test:unit": "vitest run"`, `"test:e2e": "playwright test"`, `"test:mutation": "stryker run"`, `"typecheck": "tsc --noEmit"`, `"lint": "oxlint"`, Node 22.
+- Creates `.github/workflows/test.yml` with three jobs: `typecheck-lint-test` (typecheck + lint + unit), `e2e` (`playwright install --with-deps chromium` + `playwright test`), `mutation` (`stryker run`, gated on push to `main`).
 - Creates `.github/dependabot.yml` (weekly npm + GitHub Actions updates).
 - Documents: run `/code-review` on each PR before merging.
 - Commits `chore: set up CI/CD`.
