@@ -2,7 +2,7 @@
 name: Discovery ticket
 about: A single question whose resolution is a decision or example, not code to write
 title: ""
-labels: ["discovery", "wayfinder"]
+labels: ["discovery"]
 body:
   - type: dropdown
     id: type
