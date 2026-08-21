@@ -25,24 +25,31 @@ cp /tmp/skills/.gitignore /your-project/
 
 ```
 /to-spec → /domain-modeling → /grilling → /threat-model → /bdd → /implement → /code-review → /acceptance → /improve-codebase-architecture
+                                                                                                                                 ↓ (if incident / failure)
+                                                                                                                       /post-mortem → /to-spec (remediation)
 ```
 
-Left to right is the happy path; `threat-model` is called in-parallel by `to-spec`, `bdd`, and `code-review`. `research` is called on-demand by `to-spec` and `improve-codebase-architecture`. `ci-cd` is a standalone setup skill.
+Left to right is the happy path; `threat-model` is called in-parallel by `to-spec`, `bdd`, and `code-review`. `research` is called on-demand by `to-spec` and `improve-codebase-architecture`. `ci-cd` is a standalone setup skill. `setup` runs once before first use of the pipeline skills. `handoff` is used at session end.
 
 ### Skill summary
 
 | Skill | Type | What it does |
 |---|---|---|
+| `setup` | user | One-time prompt-driven config: issue tracker backend + domain-docs layout |
 | `to-spec` | user | Discovery map from loose requirement → ready-for-agent spec |
 | `domain-modeling` | model | `CONTEXT.md` glossary, ADRs, bounded contexts, context mapping |
 | `grilling` | model | One-round Socratic Q&A to resolve discovery tickets |
 | `threat-model` | model | STRIDE threat modeling, DREAD scoring, security Gherkin scenarios |
 | `bdd` | model | Gherkin feature files + QA specs from ready-for-agent specs |
-| `implement` | user | Orchestrates TDD → code-review → acceptance → mutation → commit |
+| `implement` | user | Orchestrates TDD → code-review → acceptance → mutation, then commits |
 | `tdd` | sub-skill | Red-green TDD per Gherkin scenario (inner loop of `implement`) |
 | `code-review` | model | Two-axis review: Standards (conventions + smells + security) vs Spec |
 | `acceptance` | model | Gherkin → SUT scripts → hard pass/fail (deterministic) |
 | `improve-codebase-architecture` | user | HTML report of deepening opportunities + grilling loop |
+| `post-mortem` | user | Blameless retrospective: Five Whys + barrier analysis → remediation tickets |
+| `handoff` | user | Compacts the conversation into a handoff doc for a fresh agent |
+| `refactor-for-agents` | model | Slims bloated agent docs/skill files (move-vs-delete, flatten references) |
+| `write-for-agents` | model | Writes lean standing rules and skill instructions for reliable agent execution |
 | `ci-cd` | user | GitHub Actions test workflow, Dependabot, PR review trigger |
 | `research` | user | Background agent research → Claim/Source findings doc |
 
@@ -50,12 +57,15 @@ Left to right is the happy path; `threat-model` is called in-parallel by `to-spe
 
 ## How to use
 
-1. **Start a feature**: `/to-spec` with a loose requirement ("I want users to share todos")
-2. **Threat model**: `threat-model` is called during discovery to identify security scenarios
-3. **Write specs**: `/bdd` reads the spec, writes Gherkin + QA doc
-4. **Build**: `/implement` runs TDD → code-review → acceptance → mutation, then commits
-5. **Improve**: `/improve-codebase-architecture` scans the codebase for deeper modules
-6. **Set up CI**: `/ci-cd` creates GitHub Actions workflows + Dependabot
+1. **Set up the repo**: `/setup` configures the issue tracker backend and domain-docs layout (run once before first use)
+2. **Start a feature**: `/to-spec` with a loose requirement ("I want users to share todos")
+3. **Threat model**: `/threat-model` identifies security risks via STRIDE and writes security Gherkin scenarios
+4. **Write specs**: `/bdd` reads the spec, writes Gherkin + QA doc
+5. **Build**: `/implement` runs TDD → code-review → acceptance → mutation, then commits
+6. **Improve**: `/improve-codebase-architecture` scans the codebase for deeper modules
+7. **Set up CI**: `/ci-cd` creates GitHub Actions workflows + Dependabot
+8. **Learn from failure**: `/post-mortem` investigates incidents and feeds remediation back to `/to-spec`
+9. **End or hand off**: `/handoff` compacts the session into a handoff doc for the next agent
 
 ## Project layout
 
@@ -72,7 +82,9 @@ your-project/
 │   ├── qa/              ← QA spec documents
 │   ├── gherkin/         ← .feature files
 │   ├── verify/          ← acceptance step definitions
-│   └── adr/             ← Architecture Decision Records
+│   ├── adr/             ← Architecture Decision Records
+│   ├── agents/          ← issue-tracker.md + domain.md (written by setup)
+│   └── post-mortems/    ← blameless incident reports (written by post-mortem)
 ├── src/                 ← your code (created by implement)
 └── tests/               ← your tests (created by tdd)
 ```
