@@ -32,7 +32,10 @@
       "Shell(for:*)",
       "Shell(do:*)",
       "Shell(done:*)",
-      "Shell([:*)"
+      "Shell([:*)",
+      "Shell(cat:*)",
+      "Shell(tail:*)",
+      "Shell(awk:*)"
     ],
     "deny": [],
     "defaultMode": "auto-accept"
