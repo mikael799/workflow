@@ -23,6 +23,8 @@ Specify the Browse & Search Pokemon List feature as a ready-for-agent spec.
 - **search examples**: Case-insensitive partial match; no matches → "no results" empty state; partial "pika" → all matches (Pikachu, Pichu, …) sorted by dex number.
 - **sprites**: Served from the seeded dataset (URLs point at `raw.githubusercontent.com`), lazy-loaded with a placeholder; alt text = Pokemon name.
 
+- **URL-state seam**: The `?q=&page=` contract is currently managed inline by 3 components (Home, SearchBar, PaginationControls). Confirmed resolution: extract a `useBrowseUrlState()` hook owning the contract — interface `{ query, page, setSearch, setPage }`, behind-seam calls `validatePage` from `pagination.ts`, URL-only (does not filter/paginate Pokemon — those stay as pure functions in `search.ts`/`pagination.ts`). Oversized page params (e.g. `page=9999`) are left in the URL and clamped at render via `validatePage`; only truly-invalid params (NaN, 0, negative) are stripped. Does not contradict ADR-0001 (pure in-app coordination, no data-sourcing change).
+
 ## Frontier
 
 All frontier tickets are resolved (see Decisions so far).

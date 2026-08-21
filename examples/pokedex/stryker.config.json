@@ -1,5 +1,5 @@
 {
-  "mutate": ["src/lib/search.ts", "src/lib/pagination.ts"],
+  "mutate": ["src/lib/search.ts", "src/lib/pagination.ts", "src/lib/urlState.ts"],
   "testRunner": "vitest",
   "reporters": ["clear-text", "html"],
   "coverageAnalysis": "perTest",

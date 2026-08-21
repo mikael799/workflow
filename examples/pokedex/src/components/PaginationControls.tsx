@@ -1,24 +1,13 @@
-import { useSearchParams } from 'react-router-dom'
-
 interface PaginationControlsProps {
   currentPage: number
   totalPages: number
+  onPageChange: (page: number) => void
 }
 
-export function PaginationControls({ currentPage, totalPages }: PaginationControlsProps) {
-  const [searchParams, setSearchParams] = useSearchParams()
-
-  const buildParams = (page: number): Record<string, string> => {
-    const params: Record<string, string> = {}
-    const q = searchParams.get('q')
-    if (q) params.q = q
-    if (page > 1) params.page = String(page)
-    return params
-  }
-
+export function PaginationControls({ currentPage, totalPages, onPageChange }: PaginationControlsProps) {
   const goToPage = (page: number) => {
     const safePage = Math.max(1, Math.min(page, totalPages))
-    setSearchParams(buildParams(safePage))
+    onPageChange(safePage)
   }
 
   if (totalPages <= 1) {
