@@ -1,5 +1,5 @@
 {
-  "mutate": ["src/lib/search.ts", "src/lib/pagination.ts", "src/lib/urlState.ts", "src/lib/isPokemon.ts"],
+  "mutate": ["app/lib/search.ts", "app/lib/pagination.ts", "app/lib/urlState.ts", "app/lib/isPokemon.ts"],
   "testRunner": "vitest",
   "reporters": ["clear-text", "html"],
   "coverageAnalysis": "perTest",

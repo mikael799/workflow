@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { paginate, validatePage } from '../../src/lib/pagination'
-import type { Pokemon } from '../../src/types/pokemon'
+import { paginate, validatePage } from '../../app/lib/pagination'
+import type { Pokemon } from '../../app/types/pokemon'
 
 const testData: Pokemon[] = Array.from({ length: 45 }, (_, i) => ({
   id: i + 1,

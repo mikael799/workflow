@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isPokemon, validatePokemon } from '../../src/lib/isPokemon'
+import { isPokemon, validatePokemon } from '../../app/lib/isPokemon'
 
 describe('isPokemon', () => {
   const valid = { id: 25, name: 'pikachu', types: ['electric'], sprite: 'https://raw.githubusercontent.com/test.png' }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { searchPokemon } from '../../src/lib/search'
-import type { Pokemon } from '../../src/types/pokemon'
+import { searchPokemon } from '../../app/lib/search'
+import type { Pokemon } from '../../app/types/pokemon'
 
 const testData: Pokemon[] = [
   { id: 1, name: 'bulbasaur', types: ['grass', 'poison'], sprite: '' },

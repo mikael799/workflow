@@ -1,4 +1,8 @@
+node_modules/
 reports/
 playwright-report/
 test-results/
 .stryker-tmp/
+.react-router/
+build/
+.commandcode/taste/

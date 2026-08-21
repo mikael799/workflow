@@ -4,7 +4,7 @@ import {
   shouldCleanPageParam,
   buildSearchParam,
   buildPageParam,
-} from '../../src/lib/urlState'
+} from '../../app/lib/urlState'
 
 describe('readBrowseParams', () => {
   it('extracts query and raw page from URLSearchParams', () => {

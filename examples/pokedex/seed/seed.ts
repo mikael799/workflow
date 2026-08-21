@@ -6,7 +6,7 @@
  * Pokemon requires a detail fetch for its sprite URL.
  *
  * Run: npx tsx seed/seed.ts
- * Output: src/data/pokemon.json
+ * Output: app/data/pokemon.json
  */
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
@@ -97,7 +97,7 @@ async function main(): Promise<void> {
 
   results.sort((a, b) => a.id - b.id)
 
-  const outputPath = resolve(process.cwd(), 'src/data/pokemon.json')
+  const outputPath = resolve(process.cwd(), 'app/data/pokemon.json')
   mkdirSync(dirname(outputPath), { recursive: true })
   writeFileSync(outputPath, JSON.stringify(results, null, 2) + '\n')
   console.log(`\nWrote ${results.length} Pokemon to ${outputPath}`)

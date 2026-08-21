@@ -1,12 +1,10 @@
+import { reactRouter } from '@react-router/dev/vite'
 import { defineConfig } from 'vitest/config'
-import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  server: {
-    port: 5173,
-  },
+  plugins: [reactRouter()],
+  resolve: { tsconfigPaths: true },
+  server: { port: 5173 },
   test: {
     environment: 'node',
     include: ['tests/unit/**/*.test.ts'],

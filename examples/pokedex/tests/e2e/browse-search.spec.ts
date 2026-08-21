@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test'
 test.describe('Browse and Search Pokemon List', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/')
+    await page.waitForFunction(() => document.documentElement.hasAttribute('data-hydrated'))
     await page.getByTestId('pokemon-list').waitFor()
   })
 

@@ -7,6 +7,13 @@ import { PokemonList } from '../components/PokemonList'
 import { PaginationControls } from '../components/PaginationControls'
 import { NoResults } from '../components/NoResults'
 
+export function meta() {
+  return [
+    { title: 'Pokedex' },
+    { name: 'description', content: 'Browse and search Pokemon by name' },
+  ]
+}
+
 const PAGE_SIZE = 20
 
 export default function Home() {

@@ -12,14 +12,18 @@ Ubiquitous language for the pokedex showcase (`examples/pokedex/`). Terms define
 - **Page**: a 20-item window over the sorted list; identified by an integer >= 1; reflected in the URL.
 - **Seen / locked / unlocked**: out of scope for this slice. The list shows all Pokemon; no trainer-state gating.
 - **Local dataset**: the in-app Pokemon data (id, name, types, sprite URL), seeded from PokeAPI at build/seed time. Runtime serves this, not the live API.
-- **Seed time**: a build/dev step that fetches the canonical list from PokeAPI and writes `src/data/pokemon.json`.
+- **Seed time**: a build/dev step that fetches the canonical list from PokeAPI and writes `app/data/pokemon.json`.
 - **Sprite**: the species' front-default image; the URL lives in the local dataset and points at `raw.githubusercontent.com`; lazy-loaded with a placeholder; `alt` = species name.
 
 ## Decisions
 
 - Data source: fetch-and-cache at seed time, serve local (see ADR-0001).
 - Scope: list + name-search only; no seen-gating, no detail view, no type/generation search, sprite/alt-text is a known behavior now.
-- Stack: React/TS + React Router (Vite); Playwright E2E seam.
+- Stack: React/TS + React Router Framework (SSR); Playwright E2E seam.
+
+## Install notes
+
+- Use `npm install --include=dev` (or `npm ci --include=dev`) — this environment sets `NODE_ENV=production`, which causes npm to skip `devDependencies` by default.
 
 ## Security terms
 
