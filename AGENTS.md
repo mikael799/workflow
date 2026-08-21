@@ -50,6 +50,10 @@ CONTEXT.md                        — ubiquitous language glossary
 - Research findings go in `docs/research/` with Claim/Source format
 - ADRs created only when: hard to reverse, surprising without context, real trade-off
 
+## Coding standards
+
+- Comments explain **why**, not **what**; stale comments are removed; complex (non-obvious) algorithms are excepted — if a comment restates the code, delete it.
+
 ## Commit conventions
 
 Use Conventional Commits: `type(scope): subject`.
