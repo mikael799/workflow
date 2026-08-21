@@ -64,10 +64,11 @@ Feature: Browse and Search Pokemon List
   @partial @partial-pikachu
   Scenario: Partial search returns matching Pokemon sorted by dex number
     Given the search bar is visible
-    When the trainer searches for "pika"
+    When the trainer searches for "pi"
     Then the trainer sees multiple results
     And they are sorted by national dex number
     And Pikachu at dex number 25 is in the results
+    And Pichu at dex number 172 is in the results
 
   @no-results @empty-state
   Scenario: Search with no matches shows an empty state

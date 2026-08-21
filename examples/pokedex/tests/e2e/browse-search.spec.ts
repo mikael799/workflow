@@ -87,8 +87,9 @@ test.describe('Browse and Search Pokemon List', () => {
       expect.soft(dexNumbers[i]).toBeGreaterThan(dexNumbers[i - 1])
     }
 
-    // Pikachu (#25) is in the results
+    // Pikachu (#25) and Pichu (#172) are both in the results
     await expect.soft(cards.filter({ hasText: '#25' })).toContainText('pikachu')
+    await expect.soft(cards.filter({ hasText: '#172' })).toContainText('pichu')
   })
 
   test('Search with no matches shows an empty state', async ({ page }) => {
