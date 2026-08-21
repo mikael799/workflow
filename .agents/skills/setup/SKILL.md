@@ -63,6 +63,7 @@ Default **single-context**: one `CONTEXT.md` + `docs/adr/` at the cwd root. Offe
 Show the user a draft of:
 
 - the `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` exists at the cwd (or which to create if neither exists),
+- the `## Coding standards` section to add to `AGENTS.md` (from `references/coding-standards.md`),
 - the contents of `docs/agents/issue-tracker.md` (from the chosen seed template),
 - the contents of `docs/agents/domain.md` (from the seed template).
 
@@ -76,7 +77,7 @@ Let them edit before writing.
 - Else if `AGENTS.md` exists, edit it.
 - If neither exists, ask the user which to create; don't pick for them.
 
-Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa). If an `## Agent skills` block already exists, update it in place rather than appending a duplicate.
+   Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa). If an `## Agent skills` block already exists, update it in place rather than appending a duplicate. Likewise, add or update the `## Coding standards` section in place (from `references/coding-standards.md`), preserving all other `AGENTS.md` content.
 
 Then write the two config docs from the seed templates in `references/`:
 
@@ -84,10 +85,11 @@ Then write the two config docs from the seed templates in `references/`:
 - `references/issue-tracker-local.md`
 - `references/issue-tracker-other.md`
 - `references/domain.md`
+- `references/coding-standards.md` (inserted as the `## Coding standards` section in `AGENTS.md`)
 
 ### 5. Done
 
-Tell the user setup is complete and which skills will now read these files. Mention they can edit `docs/agents/*.md` directly later; re-running `/setup` is only necessary to switch backends or restart.
+   Tell the user setup is complete and which skills will now read these files. Mention they can edit `docs/agents/*.md` or the `## Coding standards` section in `AGENTS.md` directly later; re-running `/setup` is only necessary to switch backends or restart.
 
 ## Worked example
 
