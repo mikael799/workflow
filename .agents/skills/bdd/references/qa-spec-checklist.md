@@ -29,7 +29,7 @@ Use this to verify the QA spec + Gherkin are complete before handing to downstre
 
 ## Testing approach
 - [ ] SUT type identified (library, HTTP API, web app, CLI).
-- [ ] Each Gherkin scenario mapped to the appropriate test layer (unit / integration / e2e) — see `references/test-pyramid.md` in the tdd skill.
+- [ ] Each Gherkin scenario mapped to the appropriate test layer (unit / integration / e2e): verify at the layer closest to the code surface that still tests real behavior — Library → unit, HTTP API → integration, Web/CLI app → E2E. (Full rationale: `tdd/references/test-pyramid.md`.)
 
 ## Questions block
 - [ ] No unresolved red (question) cards carried into Gherkin. Flag and stop if any.
