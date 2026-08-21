@@ -1,10 +1,5 @@
 import type { Pokemon } from '../types/pokemon'
 
-/**
- * Runtime type guard for a Pokemon entry.
- * Validates that an unknown value has the expected shape:
- * `{ id: number, name: string, types: string[], sprite: string }`.
- */
 export function isPokemon(entry: unknown): entry is Pokemon {
   if (typeof entry !== 'object' || entry === null) {
     return false
@@ -19,11 +14,7 @@ export function isPokemon(entry: unknown): entry is Pokemon {
   )
 }
 
-/**
- * Validate an array of unknown entries as Pokemon[].
- * Throws if the input is not an array or any entry fails the type guard.
- * Fails fast so downstream consumers never see malformed data.
- */
+/** Throws on the first invalid entry so downstream consumers never see malformed data. */
 export function validatePokemon(data: unknown): Pokemon[] {
   if (!Array.isArray(data)) {
     throw new Error('pokemon.json is not an array')

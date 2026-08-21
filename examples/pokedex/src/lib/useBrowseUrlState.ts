@@ -15,16 +15,14 @@ export interface BrowseUrlState {
 }
 
 /**
- * Hook that owns the `?q=&page=` URL contract for the browse/search view.
- * Centralizes URL reading, param building, and invalid-page cleanup so
- * Home, SearchBar, and PaginationControls don't each reimplement the rules.
+ * Owns the `?q=&page=` URL contract for the browse/search view: reads params,
+ * builds new params, and cleans invalid page values, so Home/SearchBar/
+ * PaginationControls don't each reimplement the rules.
  */
 export function useBrowseUrlState(): BrowseUrlState {
   const [searchParams, setSearchParams] = useSearchParams()
   const { query, rawPage } = readBrowseParams(searchParams)
 
-  // Strip truly-invalid page params (NaN, 0, negative) from the URL.
-  // Oversized values are left — validatePage clamps them at render time.
   useEffect(() => {
     if (shouldCleanPageParam(rawPage)) {
       setSearchParams(buildSearchParam(query), { replace: true })

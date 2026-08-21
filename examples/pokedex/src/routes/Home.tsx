@@ -12,7 +12,6 @@ const PAGE_SIZE = 20
 export default function Home() {
   const { query, rawPage, setSearch, setPage } = useBrowseUrlState()
 
-  // Filter and paginate
   const filtered = searchPokemon(query, pokemonList)
   const maxPage = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE))
   const page = validatePage(rawPage, maxPage)

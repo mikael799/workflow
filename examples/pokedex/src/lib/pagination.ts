@@ -5,9 +5,6 @@ export interface PaginatedResult<T> {
   pageSize: number
 }
 
-/**
- * Paginate a list of items. Page is clamped to [1, totalPages].
- */
 export function paginate<T>(
   items: T[],
   page: number,
@@ -26,12 +23,6 @@ export function paginate<T>(
   }
 }
 
-/**
- * Validate a page parameter from the URL (string or number).
- * - Non-numeric / NaN → 1
- * - Zero or negative → 1
- * - Oversized → clamped to maxPage
- */
 export function validatePage(page: number | string, maxPage: number): number {
   const num = typeof page === 'string' ? parseInt(page, 10) : page
 

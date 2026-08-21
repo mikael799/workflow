@@ -10,12 +10,10 @@ test.describe('Browse and Search Pokemon List', () => {
     const cards = page.getByTestId('pokemon-card')
     await expect.soft(cards).toHaveCount(20)
 
-    // Check first is Bulbasaur (#1)
     const firstCard = cards.first()
     await expect.soft(firstCard).toContainText('bulbasaur')
     await expect.soft(firstCard).toContainText('#1')
 
-    // Check sorting by dex number (monotonically increasing)
     const numbers = await cards.getByTestId('pokemon-number').allTextContents()
     const dexNumbers = numbers.map((n) => parseInt(n.replace('#', ''), 10))
     for (let i = 1; i < dexNumbers.length; i++) {
@@ -29,7 +27,6 @@ test.describe('Browse and Search Pokemon List', () => {
     const cards = page.getByTestId('pokemon-card')
     await expect(cards).toHaveCount(20)
 
-    // Verify first Pokemon on page 2 is #21 (Spearow)
     const firstNumber = await cards.first().getByTestId('pokemon-number').textContent()
     expect(firstNumber?.replace('#', '')).toBe('21')
   })
@@ -58,7 +55,6 @@ test.describe('Browse and Search Pokemon List', () => {
     await expect(cards.first()).toContainText('pikachu')
   })
 
-  // Scenario Outline: exact name search (case-insensitive)
   for (const [query, name, dex] of [
     ['Pikachu', 'pikachu', '25'],
     ['pikachu', 'pikachu', '25'],
@@ -76,18 +72,15 @@ test.describe('Browse and Search Pokemon List', () => {
   test('Partial search returns matching Pokemon sorted by dex number', async ({ page }) => {
     await page.getByTestId('search-input').fill('pi')
     const cards = page.getByTestId('pokemon-card')
-    // "pi" matches multiple Pokemon (Pikachu, Pichu, Pidgey, etc.)
     const count = await cards.count()
     expect.soft(count).toBeGreaterThan(1)
 
-    // Check sorted by dex number (monotonically increasing)
     const numbers = await cards.getByTestId('pokemon-number').allTextContents()
     const dexNumbers = numbers.map((n) => parseInt(n.replace('#', ''), 10))
     for (let i = 1; i < dexNumbers.length; i++) {
       expect.soft(dexNumbers[i]).toBeGreaterThan(dexNumbers[i - 1])
     }
 
-    // Pikachu (#25) and Pichu (#172) are both in the results
     await expect.soft(cards.filter({ hasText: '#25' })).toContainText('pikachu')
     await expect.soft(cards.filter({ hasText: '#172' })).toContainText('pichu')
   })
@@ -135,7 +128,6 @@ test.describe('Browse and Search Pokemon List', () => {
     expect(alerts).toEqual([])
   })
 
-  // Scenario Outline: invalid page parameter
   for (const param of ['abc', '0', '-5']) {
     test(`Invalid page parameter "${param}" resets to page 1`, async ({ page }) => {
       await page.goto(`/?page=${param}`)
@@ -154,7 +146,6 @@ test.describe('Browse and Search Pokemon List', () => {
 
   test('Oversized page parameter does not crash', async ({ page }) => {
     await page.goto('/?page=9999')
-    // App should not crash — should show last available page
     const cards = page.getByTestId('pokemon-card')
     await page.waitForLoadState('networkidle')
     await expect(cards).toHaveCount(20)

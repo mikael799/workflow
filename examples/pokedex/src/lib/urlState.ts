@@ -1,7 +1,7 @@
 /**
- * Pure URL-state helpers for the browse/search view.
- * Centralizes the `?q=&page=` contract shared by Home, SearchBar, and
- * PaginationControls so param rules live in one testable place.
+ * Centralizes the `?q=&page=` contract for the browse/search view so the
+ * param rules live in one testable place instead of being reimplemented by
+ * Home, SearchBar, and PaginationControls.
  */
 
 export const SEARCH_PARAM = 'q'
@@ -12,11 +12,6 @@ export interface BrowseUrlState {
   rawPage: string
 }
 
-/**
- * Read query + raw page from URLSearchParams.
- * - query defaults to '' (empty = no search → show full browse list).
- * - rawPage defaults to '1'.
- */
 export function readBrowseParams(searchParams: URLSearchParams): BrowseUrlState {
   return {
     query: searchParams.get(SEARCH_PARAM) ?? '',
@@ -25,29 +20,21 @@ export function readBrowseParams(searchParams: URLSearchParams): BrowseUrlState 
 }
 
 /**
- * Returns true when the page param is so invalid it should be stripped
- * from the URL (non-numeric, zero, negative). Oversized values are left
- * in the URL — validatePage clamps them at render time.
+ * Only strips invalid-but-repairable params (non-numeric, zero, negative).
+ * Oversized values are kept and clamped by `validatePage` at render time.
  */
 export function shouldCleanPageParam(rawPage: string): boolean {
   const num = parseInt(rawPage, 10)
   return Number.isNaN(num) || num < 1
 }
 
-/**
- * Build URL params for a new search.
- * Omits `page` so the trainer starts at page 1 (reset rule R4).
- */
+/** Omits `page` so a new search resets to page 1 (reset rule R4). */
 export function buildSearchParam(query: string): Record<string, string> {
   const trimmed = query.trim()
   return trimmed ? { [SEARCH_PARAM]: trimmed } : {}
 }
 
-/**
- * Build URL params for pagination.
- * Preserves an active search query; omits `page` when it is 1
- * so the URL stays clean for the first page.
- */
+/** Preserves an active search query; omits `page` when 1 to keep the URL clean. */
 export function buildPageParam(query: string, page: number): Record<string, string> {
   const params: Record<string, string> = {}
   const trimmed = query.trim()

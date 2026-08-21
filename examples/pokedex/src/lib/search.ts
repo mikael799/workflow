@@ -1,10 +1,5 @@
 import type { Pokemon } from '../types/pokemon'
 
-/**
- * Search Pokemon by name — case-insensitive, partial (substring) match.
- * Returns all Pokemon for an empty/whitespace query.
- * Results are always sorted by national dex number.
- */
 export function searchPokemon(query: string, pokemon: Pokemon[]): Pokemon[] {
   const lowerQuery = query.toLowerCase().trim()
 
