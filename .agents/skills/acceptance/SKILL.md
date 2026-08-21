@@ -43,6 +43,7 @@ Pick the manipulation style that matches the SUT:
 - **CLI**: step defs shell out to the entry point.
 - **HTTP API**: step defs send requests and inspect responses.
 - **Library**: step defs call public functions and inspect return values.
+- **Web app**: tests drive the browser through the user's outer interface. For a web-app SUT, use **Playwright** to map Given/When/Then onto navigation + interaction + assertion. Use built-in locators (`getByRole`, `getByTestId`, `getByText`) — prefer user-facing attributes over CSS classes; use **web-first, auto-waiting assertions** (`expect(loc).toBeVisible()`), never `expect(await loc.isVisible()).toBe(true)`; isolate each test with `beforeEach` + `page.goto`; debug CI failures with `trace: 'on-first-retry'` + the trace viewer; shard CI runs with `--shard`.
 
 The pass/fail contract (from `.agents/skills/bdd/references/verification-protocol.md`):
 
@@ -77,10 +78,11 @@ Feature: `docs/gherkin/admin-csv-export.feature`
 
 ```gherkin
 Feature: Admin CSV export
+  An admin exports the user list to a CSV file with a header row and one row per user.
 
   Scenario: export users with header row
     Given a user named "alice" exists
-    When admin exports users to CSV
+    When the admin exports users to CSV
     Then the CSV has a header row "id,name,email"
     And the CSV has a row "1,alice,alice@example.com"
 ```
@@ -125,3 +127,29 @@ Feature: Admin CSV export
 1 scenario (1 passed)
 4 steps (4 passed)
 ```
+
+### Web app (Playwright) realization
+
+For a web SUT — the project's case (Playwright is the E2E tool) — each Gherkin `Scenario` maps to one Playwright `test` rather than a Cucumber step-definition registry. `Given` = navigation/setup, `When` = interaction, `Then` = a web-first assertion; a `Scenario Outline` + `Examples` table becomes one test per row (or a data-driven `test.for(...)`).
+
+```gherkin
+Feature: Browse pokemon list
+  Scenario: First page shows 20 pokemon
+    Given the trainer is on the pokedex home page
+    When the trainer loads the pokemon list
+    Then the trainer sees 20 pokemon cards
+```
+
+```typescript
+import { test, expect } from '@playwright/test'
+
+test('First page shows 20 pokemon', async ({ page }) => {
+  await page.goto('/')                                   // Given
+  const cards = page.getByTestId('pokemon-card')
+  await page.getByTestId('pokemon-list').waitFor()      // When: list rendered
+  await expect(cards).toHaveCount(20)                   // Then (web-first, auto-waiting)
+  await expect(cards.first()).toContainText('bulbasaur')
+})
+```
+
+Execution: `npx playwright test`. A scenario passes only when every web-first assertion holds without raising; it fails on the first raised error. Debug CI failures with `trace: 'on-first-retry'` (set in `playwright.config.ts`) + the trace viewer, and shard with `--shard`.
