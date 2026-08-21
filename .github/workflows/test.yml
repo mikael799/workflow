@@ -39,7 +39,7 @@ jobs:
           cache-dependency-path: examples/pokedex/package-lock.json
       - run: npm ci
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium,firefox,webkit
+        run: npx playwright install --with-deps chromium firefox webkit
       - run: npx playwright test
 
   mutation:

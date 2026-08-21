@@ -71,7 +71,7 @@ jobs:
       - run: npm ci
       - name: Install Playwright browsers
         # browsers from playwright.config.ts projects (e.g. chromium,firefox,webkit)
-        run: npx playwright install --with-deps chromium,firefox,webkit
+        run: npx playwright install --with-deps chromium firefox webkit
       - run: npx playwright test
 
   mutation:
