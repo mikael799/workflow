@@ -5,24 +5,35 @@ Lean, agent-orchestrated skills for BDD discovery, DDD domain modeling, and code
 ## Pipeline
 
 ```
-/to-spec → /domain-modeling → /bdd → /implement → /code-review → /acceptance
-                                                                              ↓ (if incident / failure)
-                                                                      /post-mortem → /to-spec (remediation)
+/to-spec → /domain-modeling → /grilling → /threat-model → /bdd → /implement → /code-review → /acceptance → /improve-codebase-architecture
+                                                                                                                                 ↓ (if incident / failure)
+                                                                                                                   /post-mortem → /to-spec (remediation)
 ```
 
+- **setup** — one-time prompt-driven config: issue tracker backend + domain-docs layout
 - **to-spec** — chart a discovery map from loose requirements into `ready-for-agent` specs
 - **domain-modeling** — build/update `CONTEXT.md` glossary and ADRs; challenge fuzzy terms
+- **grilling** — one-round Socratic Q&A to resolve discovery tickets
+- **threat-model** — STRIDE threat modeling, DREAD scoring, security Gherkin scenarios
 - **bdd** — author Gherkin feature files and QA specs from ready-for-agent specs
 - **implement** — turn specs into code, open a PR
 - **code-review** — review PR diffs against project standards and acceptance criteria
 - **acceptance** — deterministic validation via system-manipulating scripts
+- **improve-codebase-architecture** — HTML report of deepening opportunities + grilling loop
 - **post-mortem** — blameless incident investigation; feeds remediation back into `/to-spec`
+- **handoff** — compacts the conversation into a handoff doc for a fresh agent
+- **ci-cd** — GitHub Actions test workflow, Dependabot, PR review trigger
+- **research** — background agent research → Claim/Source findings doc
+
+Meta-skills for working on the agent docs themselves: **refactor-for-agents** (slim bloated files), **write-for-agents** (write lean standing rules).
 
 ## Layout
 
 ```
 .agents/skills/<name>/SKILL.md    — each skill (frontmatter: name, description, when_to_use)
 .agents/skills/<name>/references/ — reference/checklist materials
+docs/agents/                     — issue-tracker.md + domain.md (written by setup)
+docs/post-mortems/               — blameless incident reports (written by post-mortem)
 docs/research/                    — research findings (Claim/Source format)
 docs/specs/                       — ready-for-agent specs + discovery maps
 docs/gherkin/                     — feature files
