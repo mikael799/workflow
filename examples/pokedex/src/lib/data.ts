@@ -1,4 +1,5 @@
 import pokemonData from '../data/pokemon.json'
 import type { Pokemon } from '../types/pokemon'
+import { validatePokemon } from './isPokemon'
 
-export const pokemonList: Pokemon[] = pokemonData as unknown as Pokemon[]
+export const pokemonList: Pokemon[] = validatePokemon(pokemonData)
