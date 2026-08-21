@@ -41,11 +41,11 @@ If the timeline is incomplete, note the gap rather than filling it with speculat
 
 ### 3. Root-cause (Five Whys)
 
-Starting from the symptom, ask "why?" repeatedly until you reach a **process, system, or policy** root cause — not a person. Typically 3–5 layers. Reference `references/five-whys.md` for the checklist and warning signs.
+Starting from the symptom, ask "why?" repeatedly until you reach a **process, system, or policy** root cause — not a person. Typically 3–5 layers.
 
+- **Stop test:** if the answer is a person's mistake or a code typo, ask "why?" one more time. The real root cause is the missing control, test, review, or process that let the mistake propagate.
 - **Document each layer** as a Q→A pair: "Why did X happen? → Because Y."
-- **The stop test:** if the answer is a person's mistake or a code typo, ask "why?" one more time. The real root cause is the missing control, test, review, or process that let the mistake propagate.
-- If the incident is clearly multi-causal (multiple independent branches), skip to a barrier check instead — see `references/five-whys.md` for the escalation rule.
+- If the incident is clearly multi-causal, or you can't reach a systemic cause within 5 whys, move to the barrier check — Five Whys traces one causal chain and misses contributing factors; barrier analysis enumerates all intervention points (see `references/barrier-analysis.md`).
 
 **Done when:** a 3–5 layer Q→A chain ending on a process/system/policy cause.
 

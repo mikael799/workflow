@@ -2,6 +2,12 @@
 
 Self-contained HTML report for architecture review. Uses Tailwind CDN + Mermaid CDN. No build step — opens in any browser.
 
+## Table of contents
+
+- [Scaffold](#scaffold)
+- [Card template](#card-template)
+- [Mermaid diagram patterns](#mermaid-diagram-patterns)
+
 ## Scaffold
 
 ```html
