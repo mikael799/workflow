@@ -29,18 +29,19 @@ Whatever the user supplied (commit SHA, branch, tag, `main`, `HEAD~5`, etc.). If
 ### 3. Identify the standards sources
 Anything in the repo documenting how to write code: `CODING_STANDARDS.md`, `CONTRIBUTING.md`, `.editorconfig`, lint configs (`eslint`/`prettier`/`ruff`), etc.
 
-On top of repo standards, the Standards axis carries two baselines (in `references/`, keeping this body short):
+On top of repo standards, the Standards axis carries baselines (in `references/`, keeping this body short):
 
 - `references/smell-baseline.md` — code smells.
 - `references/review-checklist.md` — a categorized reviewer checklist.
-- `references/security-checklist.md` — security heuristics (input handling, auth, secrets, crypto, error handling, external calls, dependencies).
+- `references/security-checklist.md` — security heuristics to **avoid** (injection, auth bypass, secrets, crypto misuse, etc.).
+- `references/secure-coding.md` — secure coding **patterns to follow** (validation, auth checks, secret management, error handling). Read alongside security-checklist.md.
 
 Rules: **repo overrides** (a documented standard wins over a baseline); everything is a **heuristic, not a hard rule**; skip what tooling already enforces.
 
 ### 4. Spawn both sub-agents in parallel
-**Standards sub-agent prompt**: the diff command + commit list; the standards-source files found; instructions to read all three reference files as the rubric; and:
+**Standards sub-agent prompt**: the diff command + commit list; the standards-source files found; instructions to read all four reference files as the rubric; and:
 
-> Report, per file/hunk where relevant: (a) documented-standard violations — cite the standard (file + rule); (b) baseline findings — name the category and quote the hunk. Flag **Complexity**, **Cleanup** (dead code, unused imports, stale TODO/FIXME, deprecated docs), and **Security** (injection, auth bypass, secrets, crypto misuse) explicitly. Breaches of documented standards are violations; baseline smells/checks are judgement calls. Skip tooling-enforced items (linters, SAST, dependency scanners). Under 400 words.
+> Report, per file/hunk where relevant: (a) documented-standard violations — cite the standard (file + rule); (b) baseline findings — name the category and quote the hunk. Flag **Complexity**, **Cleanup** (dead code, unused imports, stale TODO/FIXME, deprecated docs), and **Security** (injection, auth bypass, secrets, crypto misuse, missing secure patterns) explicitly. Breaches of documented standards are violations; baseline smells/checks are judgement calls. Skip tooling-enforced items (linters, SAST, dependency scanners). Under 400 words.
 
 **Spec sub-agent prompt**: the diff command + commit list; the spec path/contents; and:
 
