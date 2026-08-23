@@ -12,25 +12,25 @@ For a **web app** SUT, tests drive the browser through the user's outer interfac
 
 ## Worked realization
 
-Feature: `docs/gherkin/pokedex-browse.feature`
+Feature: `docs/gherkin/browse-items.feature`
 
 ```gherkin
-Feature: Browse pokemon list
-  Scenario: First page shows 20 pokemon
-    Given the trainer is on the pokedex home page
-    When the trainer loads the pokemon list
-    Then the trainer sees 20 pokemon cards
+Feature: Browse item list
+  Scenario: First page shows 20 items
+    Given the user is on the home page
+    When the user loads the item list
+    Then the user sees 20 items
 ```
 
 ```typescript
 import { test, expect } from '@playwright/test'
 
-test('First page shows 20 pokemon', async ({ page }) => {
+test('First page shows 20 items', async ({ page }) => {
   await page.goto('/')                                   // Given
-  const cards = page.getByTestId('pokemon-card')
-  await page.getByTestId('pokemon-list').waitFor()       // When: list rendered
+  const cards = page.getByTestId('item-card')
+  await page.getByTestId('item-list').waitFor()          // When: list rendered
   await expect(cards).toHaveCount(20)                    // Then (web-first, auto-waiting)
-  await expect(cards.first()).toContainText('bulbasaur')
+  await expect(cards.first()).toContainText('first-item')
 })
 ```
 

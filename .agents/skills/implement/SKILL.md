@@ -1,30 +1,28 @@
 ---
 name: implement
-description: Drive a ready-for-agent spec through implementation — TDD, code review, mutation testing, and verification in sequence, committing on success.
+description: Drive a ready-for-agent spec through implementation — TDD, code review, mutation testing, acceptance, commit, and PR in sequence.
 when_to_use: Implement a ready-for-agent spec end-to-end, build from Gherkin
 disable-model-invocation: true
 ---
-
-You invoked `/implement` because a `ready-for-agent` spec and Gherkin files exist and you want the feature built, tested, reviewed, and hardened — all driven from the spec.
 
 ## When to activate
 
 - A `ready-for-agent` spec exists in `docs/specs/` with accompanying Gherkin files in `docs/gherkin/`.
 - The user says "implement this spec" or "build the feature."
-- You want the full pipeline: code + tests + review + mutation testing + verification, committed in one go.
+- You want the full pipeline: code + tests + review + mutation testing + verification, committed and PR'd in one go.
 
-## The Loop (which agent iterates)
-
-- **TDD** is the **inner loop**: red → green per scenario. It iterates naturally — write failing test, write minimal code, repeat.
-- **Mutation testing** and **verification** are **hardening loops**: each iterates until satisfactory (mutation score met, all scenarios pass), independently.
-- **implement** is the **outer loop orchestrator**: it runs the pipeline in sequence and, if any hardening loop fails, can loop back to TDD with new failing tests. You don't run all five as separate agents — implement drives the inner loops in sequence.
+**Loop structure:**
+- **TDD** — inner loop: red → green per Gherkin scenario.
+- **Mutation testing** + **acceptance** — hardening loops: iterate until scores/passes are met.
+- **implement** — outer loop orchestrator: runs the pipeline in sequence, loops back to TDD if any hardening check fails.
 
 ## Process
 
 ### 1. Read the inputs
 
+- Read `$ARGUMENTS` to identify the feature name.
 - Read `docs/specs/<feature>.md` for requirements, acceptance criteria, testing decisions.
-- Read `docs/gherkin/<feature>.*.feature` for concrete scenarios.
+- Read `docs/gherkin/<feature>.feature` for concrete scenarios.
 - Read `CONTEXT.md` (if present) for ubiquitous language.
 - Identify the seams: public interfaces at which behavior is observed. Confirm with the user before writing tests.
 
@@ -36,7 +34,7 @@ For each Gherkin scenario, in order:
 2. **Green:** Write the minimal code to pass. No speculative features.
 3. Repeat until all scenarios pass green.
 
-Avoid implementation-coupled tests (mock internals, break on refactor), tautological tests (expected value restates the implementation), and horizontal slicing (all tests first, then all code — work vertical slices).
+**Anti-patterns to avoid:** implementation-coupled (mock internals), tautological (expected = implementation), horizontal slicing (all tests then all code — work vertical slices instead).
 
 ### 3. Run checks
 
@@ -50,15 +48,19 @@ Call `/code-review`. Fix violations. If fixes change behavior, re-run the affect
 
 ### 5. Mutation testing (hardening)
 
-Run Stryker (or equivalent) at a `<mutation-score-threshold>`% minimum. For each surviving mutant: write a test that kills it, re-run, repeat until the threshold is met.
+Run Stryker (or equivalent) at the mutation-score threshold configured in the project's Stryker config (Stryker's default is **60%**). For each surviving mutant: write a test that kills it, re-run, repeat until the threshold is met.
 
 ### 6. Acceptance (deterministic)
 
-Translate the Gherkin scenarios into an acceptance script that manipulates the SUT and asserts outcomes. Iterate until all scenarios pass deterministically — don't trust confidence scores, assert against domain invariants.
+Call `/acceptance` to translate Gherkin scenarios into acceptance scripts that manipulate the SUT and assert outcomes. Iterate until all scenarios pass deterministically — don't trust confidence scores, assert against domain invariants.
 
 ### 7. Commit
 
-Commit everything: spec, tests, implementation, CONTEXT.md updates, ADRs — to the current branch.
+Commit everything — spec, tests, implementation, CONTEXT.md updates, ADRs — to the current branch.
+
+### 8. Push and open a PR
+
+Push the branch and open a PR. If a GitHub issue tracks this feature, include `Fixes #NNN` in the PR body so it auto-closes on merge.
 
 ## Worked example
 
@@ -70,4 +72,4 @@ Input: spec at `docs/specs/scheduled-posts.md` + Gherkin at `docs/gherkin/schedu
 - **Code review:** `/code-review` flags an unused import — fixed.
 - **Mutation:** Stryker finds surviving mutant in date validation — writes a test, mutation score rises to 85%.
 - **Acceptance:** acceptance script runs all 3 scenarios against the SUT — all pass.
-- **Commit:** everything to `feature/scheduled-posts`.
+- **Commit:** everything to `feature/scheduled-posts` with `feat(scheduled-posts): implement future post scheduling`, then push and open PR with `fixes #842`.

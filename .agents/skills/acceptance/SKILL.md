@@ -21,13 +21,13 @@ Translation → Execution → Assertion. Your job is to turn Gherkin scenarios i
 - Read `docs/gherkin/<feature>.feature` — all scenarios to cover.
 - Read `docs/qa/<feature>.md` for acceptance criteria, edge cases, and the documented **observable outputs** (what `Then` steps can assert on).
 - Read `CONTEXT.md` (if present) for ubiquitous language.
-- Inspect the SUT boundary and type (library, HTTP API, web app, CLI). See `.agents/skills/tdd/references/test-pyramid.md` for how the SUT type selects the test layer.
+- Inspect the SUT boundary and type (library, HTTP API, web app, CLI). See `../tdd/references/test-pyramid.md` for how the SUT type selects the test layer.
 
 ### 2. Map scenarios to cases
 
 **Done when:** every `Scenario` and every `Examples` row maps to a concrete case with step definitions.
 
-Follow the protocol in `.agents/skills/bdd/references/verification-protocol.md`:
+Follow the protocol in `../bdd/references/verification-protocol.md`:
 
 - Each `Scenario` → one test case.
 - `Scenario Outline` + `Examples` table → one test case per row.
@@ -46,7 +46,7 @@ Step definitions **call the SUT's public interface** — never reach into intern
 
 **Pick the manipulation style that matches the SUT** — CLI (shell out to the entry point); HTTP API (send requests, inspect responses); Library (call public functions); Web app (drive the browser through the user's outer interface). For a web-app SUT, use Playwright (style + realization in `references/playwright-acceptance.md`).
 
-The pass/fail contract (from `.agents/skills/bdd/references/verification-protocol.md`):
+The pass/fail contract (from `../bdd/references/verification-protocol.md`):
 
 - A step **passes** only if its definition runs without raising.
 - A step **fails** only if it raises an error.

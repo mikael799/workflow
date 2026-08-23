@@ -71,11 +71,11 @@ Separate individual actions from process/system gaps. Frame every finding as a s
 
 ### 6. Write the report
 
-Fill `references/post-mortem-template.md` and save to `docs/post-mortems/<slug>.md` (following the existing `docs/research/`, `docs/adr/`, `docs/qa/` convention). The report ends with **action items** — each with an owner and a `/to-spec` ticket reference so remediation loops back into the discovery → spec → Gherkin pipeline.
+Fill `references/post-mortem-template.md` and save to `docs/post-mortems/<slug>.md`. The report ends with **action items** — each with an owner and a ticket in the configured issue tracker (read `docs/agents/issue-tracker.md` for the backend; create a ticket per item so remediation is tracked).
 
 If an action item touches architecture or is hard to reverse, offer it as an ADR via `/domain-modeling`.
 
-**Done when:** report saved to `docs/post-mortems/<slug>.md` with owned action items (each with a `/to-spec` reference).
+**Done when:** report saved to `docs/post-mortems/<slug>.md` with owned, ticketed action items.
 
 ## Worked example
 
@@ -86,4 +86,4 @@ Input: `/post-mortem auth token leak in the checkout service — PR #842, deploy
 - **5 Whys:** "Why was the token in logs?" → "Debug `console.log` left in." → "Why was it merged?" → "No log-scrubbing check in CI." → "Why no check?" → "The code-review checklist doesn't mention secrets in logs, and no secret-scanner step exists."
 - **Barrier check:** the merge gate should have caught this — the pre-commit secret scanner is missing (absent barrier); code review should have caught it (bypassed — no checklist item).
 - **Findings (blameless):** missing secret-scanner in CI; code-review checklist has no logging/secrets item; no staging-only log level flag.
-- **Action items:** add `gitleaks` to CI (`/to-spec #845`); add "no secrets in logs" to review-checklist (`/to-spec #846`); flag `CONTEXT.md` to track logging conventions.
+- **Action items:** add `gitleaks` to CI (ticket #845); add "no secrets in logs" to review-checklist (ticket #846); flag `CONTEXT.md` to track logging conventions (ticket #847).

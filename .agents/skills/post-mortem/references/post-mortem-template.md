@@ -50,7 +50,7 @@
 
 | # | Action | Prevents | Owner | Ticket |
 |---|--------|----------|-------|--------|
-| 1 | <concrete remediation> | <recurrence it prevents> | <name / role> | `/to-spec #n` |
+| 1 | <concrete remediation> | <recurrence it prevents> | <name / role> | <tracker ticket # or link> |
 
 ## ADR connection
 

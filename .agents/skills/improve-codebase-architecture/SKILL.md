@@ -57,7 +57,11 @@ Use `CONTEXT.md` vocabulary for the domain — if it defines "Order," talk about
 
 Do **not** propose interfaces yet. After writing the report, ask: "Which of these would you like to explore?"
 
-### 3. Grilling loop
+### 3. Grill the selected candidate (single, bounded pass)
+
+Not an autonomous loop: `/grilling` is scoped to the selected candidate's decision tree and terminates when that tree is resolved. Re-invoke `/improve-codebase-architecture` to explore a different candidate.
+
+**Budget:** one `/grilling` pass per candidate per invocation. **Convergence:** the decision is settled (accepted, rejected-with-ADR, or deferred) and `CONTEXT.md` reflects the outcome.
 
 Once the user picks a candidate:
 
@@ -66,6 +70,7 @@ Once the user picks a candidate:
    - Naming a deepened module after a concept not in `CONTEXT.md`? Add the term.
    - Sharpening a fuzzy term? Update `CONTEXT.md` right there.
    - User rejects with a load-bearing reason? Offer an ADR so future reviews don't re-suggest it.
+3. **Close out** — capture the decision in `docs/adr/` (only if it reopens or contradicts an existing ADR) and report the HTML report's absolute path so the user can revisit it.
 
 ## Worked example
 

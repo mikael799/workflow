@@ -11,7 +11,7 @@ The **active** discipline: challenging terms, inventing edge-case scenarios, and
 - User uses a term that conflicts with existing vocabulary, or introduces a vague/overloaded term.
 - A domain decision needs recording as an ADR.
 - Code contradicts the stated domain model.
-- `to-spec` or `/bdd` flags a vocabulary issue during discovery.
+- `/discovery` or `/bdd` flags a vocabulary issue during discovery.
 - The same term means different things in different code paths (a bounded context boundary).
 - Code needs to integrate with an external system or legacy model (anti-corruption layer needed).
 

@@ -9,6 +9,7 @@ when_to_use: A skill, AGENTS.md/CLAUDE.md memory, CONTEXT.md glossary, or refere
 - An agent struggles to find or follow a rule/instruction that should already be documented.
 - A memory file or skill body has grown past its size guardrail (`AGENTS.md`/`CLAUDE.md` > 200 lines, `SKILL.md` > 500 lines), or a reference chain is deeper than one level.
 - You want to reorganise content around the agent's *actual* read path rather than the author's narrative order.
+- **Not a loop:** this is the *repair* pass — use `write-for-agents` to author leanly the first time. The two skills are lifecycle stages, not a cycle; neither invokes the other.
 
 ## Process
 

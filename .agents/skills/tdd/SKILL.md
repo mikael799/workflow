@@ -18,13 +18,13 @@ Called by `/implement` to drive the red-green loop for each Gherkin scenario. Wr
 
 **Done when:** all scenarios are read, each Given/When/Then is identified, and the test layer is confirmed from the pyramid reference.
 
-Read `docs/gherkin/<feature>.*.feature`. For each scenario, identify:
+Read `docs/gherkin/<feature>.feature`. For each scenario, identify:
 
 - **Given:** preconditions or setup
 - **When:** the action that triggers behavior
 - **Then:** the expected outcome (the assertion)
 
-Read `.agents/skills/tdd/references/test-pyramid.md` to confirm which test layer (unit, integration, E2E) matches the SUT type.
+Read `references/test-pyramid.md` to confirm which test layer (unit, integration, E2E) matches the SUT type.
 
 ### 2. Confirm seams
 

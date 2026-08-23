@@ -8,6 +8,7 @@ when_to_use: Author or revise standing memory rules (AGENTS.md/CLAUDE.md), domai
 
 - You are drafting or revising `AGENTS.md`/`CLAUDE.md` (the always-on memory), a `CONTEXT.md` glossary, or a skill's instructional body.
 - You need the result to be reliably followed by an AI agent **and** to stay small enough not to waste context.
+- **Authoring, not repair:** this writes docs leanly the first time. If docs are *already* bloated or an agent can't navigate them, use `refactor-for-agents` instead. Neither skill invokes the other.
 
 ## Process
 
@@ -70,6 +71,7 @@ Input: "Write the memory for our Next.js + Supabase app — we always use pnpm, 
 
 ## See also
 
+- `refactor-for-agents` — companion skill: this *authors* lean docs; `refactor-for-agents` *repairs* docs that grew bloated. Lifecycle stages, not a cycle — neither invokes the other.
 - `docs/research/skill-authoring-best-practices.md` — full `SKILL.md` authoring (naming, descriptions, testing, security, skills-vs-workflows).
 - `docs/research/how-to-write-skills-for-agents-and-agentic-coding.md` — formats, progressive disclosure, invocation across platforms.
 - `docs/research/how-to-write-and-refactor-docs-for-agents.md` — primary-source grounding for the AGENTS.md/CONTEXT.md and writing guidance above.
