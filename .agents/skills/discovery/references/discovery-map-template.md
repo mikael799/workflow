@@ -1,6 +1,6 @@
 # Discovery map template
 
-Use for `docs/specs/<feature>-discovery.md`. The map is an **index**, not a store: it lists what's been resolved and points at where the detail lies.
+Used as the map body for both backends: GitHub issue body (label `discovery-map`) when `backend: github`, or written to `docs/specs/<feature>-discovery.md` when `backend: local-markdown`. The map is an **index**, not a store: it lists what's been resolved and points at where the detail lies. Reference tickets by **name** (title + link for GitHub, inline section heading for local-markdown), never a bare number.
 
 ```markdown
 ## Destination
