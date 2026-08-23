@@ -5,7 +5,7 @@
 
 This report answers: how should a `tdd` skill work for agentic coding? What is the red-green loop driven from Gherkin scenarios, how do step definitions bridge Gherkin to test code, how are seams identified, what anti-patterns to avoid, and how does the human/agent division of labor work?
 
-Primary sources: Matt Pocock's `tdd` skill and `tests.md`; Encyclopedia of Agentic Coding Patterns on TDD, Red/Green TDD, and Verification Loop; Cucumber step definitions docs; Martin Fowler's "TDD in the agent loop"; TDAD paper (arXiv:2603.17973).
+Primary sources: Matt Pocock's `tdd` skill and `tests.md`; Encyclopedia of Agentic Coding Patterns on TDD, Red/Green TDD, and Verification Loop; Cucumber step definitions docs; Martin Fowler's "TDD in the agent loop"; TDAD paper (arXiv:2603.17973). _Note: the Encyclopedia of Agentic Coding Patterns (aipatternbook.com) provides the agentic-coding framing; core TDD principles above are grounded in Matt Pocock's and Martin Fowler's primary sources._
 
 ---
 

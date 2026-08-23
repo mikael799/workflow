@@ -83,7 +83,7 @@ Primary sources: Matt Pocock's Wayfinder SKILL.md and setup-matt-pocock-skills S
 
 ## 7. IMPLICATIONS FOR THIS PROJECT'S PIPELINE
 
-- **Claim:** The full lifecycle maps cleanly to GitHub: `to-spec`/`wayfinder` creates planning **issues** (map + child tickets) → agents **claim** by assigning to themselves → `implement` creates a **branch** from the issue → opens a **PR** with "fixes #NNN" → `code-review` runs on the PR → human merges → issue **auto-closes**.
+- **Claim:** The full lifecycle maps cleanly to GitHub: `/discovery` creates planning **issues** (the map + child tickets) → agents **claim** by assigning to themselves → `/implement` creates a **branch** from the issue → opens a **PR** with "fixes #NNN" → `/code-review` runs on the PR → human merges → issue **auto-closes**.
   _Source: synthesized from Sections 3-6_
 
 - **Claim:** Two guardrails from the empirical study apply here: keep PRs small (the user's "small, self-contained task" preference matches agent PR rejection patterns), and encode project conventions in instruction files (CLAUDE.md/AGENTS.md) to reduce style/refactor revisions.
@@ -91,10 +91,10 @@ Primary sources: Matt Pocock's Wayfinder SKILL.md and setup-matt-pocock-skills S
 
 ## 5. OPTIONS FOR THIS PROJECT (revised)
 
-- **Claim (Option A — local-markdown, no GitHub setup):** Use the Wayfinder local-markdown fallback: issues as files under `.scratch/<feature>/`, claimed by filename assignment, resolved by moving to a "Decisions" subdirectory. No `gh` CLI or remote required. Best for solo/local work.
+- **Claim (Option A — local-markdown, no GitHub setup):** Use the `/discovery` local-markdown fallback: the discovery map is a local file at `docs/specs/<feature>-discovery.md`, with frontier tickets as inline sections in the map. No `gh` CLI or remote required. Best for solo/local work.
   _Source: Wayfinder local-markdown tracker pattern_
 
-- **Claim (Option B — GitHub integration):** Add a setup step that writes `docs/agents/issue-tracker.md` with GitHub config, ensures `gh` CLI is authenticated, and configures `to-spec`/`wayfinder` to use `gh issue create` / `gh issue assign` / `gh issue close`. Map = GitHub issue with `wayfinder:map` label; tickets = child issues. Best for multi-developer teams — matches the user's mental model of create ticket → assign → issue → branch → PR → review → merge → close.
+- **Claim (Option B — GitHub integration):** Add a setup step that writes `docs/agents/issue-tracker.md` with GitHub config, ensures `gh` CLI is authenticated, and configures `/discovery` to use `gh issue create` / `gh issue assign` / `gh issue close`. Map = GitHub issue with `discovery-map` label; tickets = child issues. Best for multi-developer teams — matches the user's mental model of create ticket → assign → issue → branch → PR → review → merge → close.
   _Source: Wayfinder + GitHub pattern; user mental model_
 
 ---

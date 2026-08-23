@@ -5,7 +5,7 @@
 
 This report answers: how should an `implement` skill work in an agentic pipeline — TDD (red-green-refactor) driven from Gherkin specs, mutation testing as a hardening step, and deterministic acceptance from QA docs — and how do these agents compose in a loop?
 
-Primary sources consulted: Matt Pocock's `implement` and `tdd` skills; Martin Fowler's "TDD in the agent loop"; the Encyclopedia of Agentic Coding Patterns on Spec-Driven Development and Verification Loop; Stryker Mutator docs; "Domain-Driven Design for AI Coding Agents" (learninternetgrow.com).
+Primary sources consulted: Matt Pocock's `implement` and `tdd` skills; Martin Fowler's "TDD in the agent loop"; the Encyclopedia of Agentic Coding Patterns on Spec-Driven Development and Verification Loop; Stryker Mutator docs; "Domain-Driven Design for AI Coding Agents" (learninternetgrow.com). _Note: the Encyclopedia of Agentic Coding Patterns (aipatternbook.com) and learninternetgrow.com are curated reference sites; the core TDD/spec guidance above is grounded in Matt Pocock's and Martin Fowler's primary sources, and Stryker's own docs do not mandate an 80% threshold (conventional project default is 60%)._
 
 ---
 

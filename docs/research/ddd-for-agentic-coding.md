@@ -5,7 +5,7 @@
 
 This report answers: how do the core DDD practices — Ubiquitous Language, Bounded Context, Aggregate Invariants, Anti-Corruption Layers — translate to agentic coding workflows, and how does a `domain-modeling` skill operationalize them.
 
-Primary sources consulted: Martin Fowler's bliki on Ubiquitous Language, Domain Driven Design, and Bounded Context; the Encyclopedia of Agentic Coding Patterns entry on Ubiquitous Language; "Domain-Driven Design for AI Coding Agents" (learninternetgrow.com).
+Primary sources consulted: Martin Fowler's bliki on Ubiquitous Language, Domain Driven Design, and Bounded Context; the Encyclopedia of Agentic Coding Patterns entry on Ubiquitous Language; "Domain-Driven Design for AI Coding Agents" (learninternetgrow.com). _Note: the Encyclopedia of Agentic Coding Patterns (aipatternbook.com) and learninternetgrow.com are curated reference sites providing the agentic-coding framing; the core DDD concepts above are grounded in Martin Fowler's primary sources._
 
 ---
 
