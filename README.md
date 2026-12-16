@@ -1,5 +1,7 @@
 # Agent Skills Pipeline
 
+> **Note:** This was a personal test project, to see what working with a full spec-driven agent pipeline is like and whether the results hold up.
+
 Lean, agent-orchestrated skills for **BDD** discovery, **DDD** domain modeling, **TDD** with mutation testing, and code review.
 
 ## Quick start
